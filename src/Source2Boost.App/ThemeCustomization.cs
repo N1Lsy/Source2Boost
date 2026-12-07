@@ -76,7 +76,7 @@ public partial class MainWindow
 
     private static bool IsDarkColor(string hex)
     {
-        var color = (Color)ColorConverter.ConvertFromString(hex);
+        var color = Hex(hex);
         double luminance = (0.2126 * color.R + 0.7152 * color.G + 0.0722 * color.B) / 255.0;
         return luminance < 0.52;
     }
@@ -85,12 +85,12 @@ public partial class MainWindow
     {
         normalized = value.Trim(); if (!normalized.StartsWith("#")) normalized = "#" + normalized;
         if (normalized.Length != 7) return false;
-        try { _ = (Color)ColorConverter.ConvertFromString(normalized); return true; } catch { return false; }
+        try { _ = Hex(normalized); return true; } catch { return false; }
     }
 
     private static string Mix(string a, string b, double amount)
     {
-        var ca = (Color)ColorConverter.ConvertFromString(a); var cb = (Color)ColorConverter.ConvertFromString(b);
+        var ca = Hex(a); var cb = Hex(b);
         byte m(byte x, byte y) => (byte)Math.Clamp((int)Math.Round(x * (1 - amount) + y * amount), 0, 255);
         return $"#{m(ca.R,cb.R):X2}{m(ca.G,cb.G):X2}{m(ca.B,cb.B):X2}";
     }
