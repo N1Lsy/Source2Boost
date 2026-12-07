@@ -18,7 +18,7 @@ public partial class App : Application
     private bool _exitRequested;
     private bool _trayHintShown;
 
-    private const string ShowSignalName = "Source2Boost_Show";
+    private const string ShowSignalName = "GhostyVdom_Show";
 
     public App()
     {
@@ -55,7 +55,7 @@ public partial class App : Application
 
         if (!headless)
         {
-            _singleInstance = new Mutex(initiallyOwned: true, "Source2Boost_SingleInstance", out bool createdNew);
+            _singleInstance = new Mutex(initiallyOwned: true, "GhostyVdom_SingleInstance", out bool createdNew);
             if (!createdNew)
             {
                 // Уже запущены (возможно, в трее) — просим ту копию показать окно и тихо выходим.
@@ -100,7 +100,7 @@ public partial class App : Application
         {
             _tray = new System.Windows.Forms.NotifyIcon
             {
-                Text = "Source2Boost",
+                Text = "GhostyVdom",
                 Visible = true,
                 Icon = TrayIcon(),
             };
@@ -162,7 +162,7 @@ public partial class App : Application
         if (!_trayHintShown)
         {
             _trayHintShown = true;
-            try { _tray?.ShowBalloonTip(4000, "Source2Boost", SafeT("tray.hint",
+            try { _tray?.ShowBalloonTip(4000, "GhostyVdom", SafeT("tray.hint",
                 "Свёрнут в трей и следит за запуском CS2. Правый клик по значку → «Выход», чтобы закрыть полностью."),
                 System.Windows.Forms.ToolTipIcon.Info); } catch { }
         }
@@ -202,7 +202,7 @@ public partial class App : Application
         try
         {
             var dir = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Source2Boost");
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GhostyVdom");
             Directory.CreateDirectory(dir);
             File.AppendAllText(Path.Combine(dir, "crash.log"), $"[{DateTime.Now:O}] [{code}] {ex}\n\n");
         }
@@ -217,8 +217,8 @@ public partial class App : Application
         {
             string text;
             try { text = string.Format(Loc.T("error.crash"), code, Core.Logger.LogsDir); }
-            catch { text = $"Source2Boost hit an error and will close.\n\nError code: {code}"; }
-            MessageBox.Show(text, "Source2Boost", MessageBoxButton.OK, MessageBoxImage.Error);
+            catch { text = $"GhostyVdom hit an error and will close.\n\nError code: {code}"; }
+            MessageBox.Show(text, "GhostyVdom", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         catch { }
     }
