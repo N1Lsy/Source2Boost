@@ -70,6 +70,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             // мгновенным. Пока идёт — крутим оверлей загрузки вместо застывшего пустого окна.
             PanelLoading.Visibility = Visibility.Visible;
             await _vm.DetectHardwareAsync();
+            InitializeThemeSelection();
             PanelLoading.Visibility = Visibility.Collapsed;
 
             // Эксперимент «держать таймер 0.5 мс» живёт в процессе — переустанавливаем запрос при старте.
