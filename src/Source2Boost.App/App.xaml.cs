@@ -100,7 +100,7 @@ public partial class App : Application
         {
             _tray = new System.Windows.Forms.NotifyIcon
             {
-                Text = "GhostyVdom",
+                Text = "GhostyVdomProject",
                 Visible = true,
                 Icon = TrayIcon(),
             };
@@ -162,7 +162,7 @@ public partial class App : Application
         if (!_trayHintShown)
         {
             _trayHintShown = true;
-            try { _tray?.ShowBalloonTip(4000, "GhostyVdom", SafeT("tray.hint",
+            try { _tray?.ShowBalloonTip(4000, "GhostyVdomProject", SafeT("tray.hint",
                 "Свёрнут в трей и следит за запуском CS2. Правый клик по значку → «Выход», чтобы закрыть полностью."),
                 System.Windows.Forms.ToolTipIcon.Info); } catch { }
         }
@@ -217,8 +217,8 @@ public partial class App : Application
         {
             string text;
             try { text = string.Format(Loc.T("error.crash"), code, Core.Logger.LogsDir); }
-            catch { text = $"GhostyVdom hit an error and will close.\n\nError code: {code}"; }
-            MessageBox.Show(text, "GhostyVdom", MessageBoxButton.OK, MessageBoxImage.Error);
+            catch { text = $"GhostyVdomProject hit an error and will close.\n\nError code: {code}"; }
+            MessageBox.Show(text, "GhostyVdomProject", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         catch { }
     }
