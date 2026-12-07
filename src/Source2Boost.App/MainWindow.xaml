@@ -303,7 +303,7 @@
 
         <ui:TitleBar Grid.Row="0" Title="GhostyVdomProject">
             <ui:TitleBar.Icon>
-                <ui:SymbolIcon Symbol="Gauge24" />
+                <ui:SymbolIcon Symbol="Gauge24" Foreground="{DynamicResource Accent}" />
             </ui:TitleBar.Icon>
         </ui:TitleBar>
 
@@ -318,7 +318,7 @@
                 <DockPanel Margin="12,6,12,14">
                     <!-- brand -->
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,4,0,14">
-                        <Border Width="28" Height="28" CornerRadius="8" Background="{StaticResource AccentGrad}">
+                        <Border Width="28" Height="28" CornerRadius="8" Background="{DynamicResource Accent}">
                             <ui:SymbolIcon Symbol="Gauge24" FontSize="16" Foreground="White" />
                         </Border>
                         <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
