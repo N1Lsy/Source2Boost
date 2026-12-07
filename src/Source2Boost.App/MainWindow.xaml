@@ -301,6 +301,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
+        <!-- The title-bar brand glyph follows the active theme accent. -->
         <ui:TitleBar Grid.Row="0" Title="GhostyVdomProject">
             <ui:TitleBar.Icon>
                 <ui:SymbolIcon Symbol="Gauge24" Foreground="{DynamicResource Accent}" />
