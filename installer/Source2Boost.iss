@@ -1,9 +1,9 @@
 ; GhostyVdom — установщик (Inno Setup 6)
 ; Собирать: ISCC.exe installer\GhostyVdom.iss  (после dotnet publish -> publish\)
 
-#define MyAppName "GhostyVdom"
+#define MyAppName "GhostyVdomProject"
 #define MyAppVersion "1.2.0"
-#define MyAppPublisher "GhostyVdom"
+#define MyAppPublisher "GhostyVdomProject"
 #define MyAppExeName "GhostyVdom.exe"
 
 [Setup]
