@@ -1,0 +1,45 @@
+name: Build GhostyVdom
+
+on:
+  push:
+    branches: [ghostyvdom-blue-ocean]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore Source2Boost.sln
+
+      - name: Build
+        run: dotnet build Source2Boost.sln -c Release --no-restore
+
+      - name: Publish self-contained app
+        run: dotnet publish src/Source2Boost.App/Source2Boost.App.csproj -c Release -r win-x64 --self-contained true -o publish
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\\Inno Setup 6\\ISCC.exe"
+          if (!(Test-Path $iscc)) { throw "Inno Setup 6 compiler not found: $iscc" }
+          & $iscc "installer\\Source2Boost.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: GhostyVdom-Setup
+          path: dist/GhostyVdom-Setup.exe
+          if-no-files-found: error
