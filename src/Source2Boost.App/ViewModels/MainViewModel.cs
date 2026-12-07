@@ -44,7 +44,7 @@ public sealed class MainViewModel : ObservableObject
             if (_ctx is null)
             {
                 var root = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Source2Boost");
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GhostyVdom");
                 _ctx = new TweakContext
                 {
                     Hardware = _hardware ?? HardwareInfo.Detect(),
