@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using Wpf.Ui.Appearance;
 
 namespace Source2Boost.App;
 
@@ -24,7 +25,7 @@ public partial class MainWindow
     private void InitializeThemeSelection()
     {
         string saved = Ctx().Backup.LoadState("ui-theme");
-        string key = ThemePalettes.ContainsKey(saved) || saved == "custom" ? saved : "ocean";
+        string key = !string.IsNullOrWhiteSpace(saved) && (ThemePalettes.ContainsKey(saved) || saved == "custom") ? saved : "ocean";
         var items = CmbTheme.Items.Cast<ComboBoxItem>().ToList();
         CmbTheme.SelectedIndex = Math.Max(0, items.FindIndex(i => (string?)i.Tag == key));
         TxtThemeBg.Text = Ctx().Backup.LoadState("ui-custom-bg") is { Length: > 0 } bg ? bg : "#0B1220";
@@ -58,16 +59,26 @@ public partial class MainWindow
     {
         if (!TryHex(TxtThemeBg.Text, out string bg) || !TryHex(TxtThemeCard.Text, out string card) || !TryHex(TxtThemeAccent.Text, out string accent))
         { TxtThemeStatus.Text = "Укажи HEX в формате #RRGGBB"; TxtThemeStatus.Foreground = (Brush)FindResource("Crit"); return; }
-        _dark = true;
+        _dark = IsDarkColor(bg);
+        string text = _dark ? "#F1F7FF" : "#202A36";
+        string text2 = _dark ? "#B7C9DD" : "#465465";
+        string muted = _dark ? "#91A8C0" : "#657487";
         SetBrush("Bg",bg); SetBrush("Side",Mix(bg,card,0.45)); SetBrush("Surface",Mix(bg,card,0.65)); SetBrush("Card",card); SetBrush("Line",Mix(card,accent,0.28));
-        SetBrush("Text","#F1F7FF"); SetBrush("Text2","#B7C9DD"); SetBrush("Muted","#91A8C0"); SetBrush("Accent",accent); SetBrush("AccentSoft",accent+"33");
-        SetBrush("Good","#48D6A0"); SetBrush("Warn","#F2C66D"); SetBrush("Crit","#FF7185");
-        ApplicationThemeManager.Apply(Wpf.Ui.Appearance.ApplicationTheme.Dark); ApplyAccent(); RecolorNav(); RefreshBoostHighlight();
+        SetBrush("Text",text); SetBrush("Text2",text2); SetBrush("Muted",muted); SetBrush("Accent",accent); SetBrush("AccentSoft","#33"+accent.TrimStart('#'));
+        SetBrush("Good",_dark ? "#48D6A0" : "#247A57"); SetBrush("Warn",_dark ? "#F2C66D" : "#91620C"); SetBrush("Crit",_dark ? "#FF7185" : "#B53F53");
+        ApplicationThemeManager.Apply(_dark ? Wpf.Ui.Appearance.ApplicationTheme.Dark : Wpf.Ui.Appearance.ApplicationTheme.Light); ApplyAccent(); RecolorNav(); RefreshBoostHighlight();
         if (_themeUiReady)
         {
             Ctx().Backup.SaveState("ui-theme","custom"); Ctx().Backup.SaveState("ui-custom-bg",bg); Ctx().Backup.SaveState("ui-custom-card",card); Ctx().Backup.SaveState("ui-custom-accent",accent);
             TxtThemeStatus.Text = "Тема применена"; TxtThemeStatus.Foreground = (Brush)FindResource("Good");
         }
+    }
+
+    private static bool IsDarkColor(string hex)
+    {
+        var color = (Color)ColorConverter.ConvertFromString(hex);
+        double luminance = (0.2126 * color.R + 0.7152 * color.G + 0.0722 * color.B) / 255.0;
+        return luminance < 0.52;
     }
 
     private static bool TryHex(string value, out string normalized)
