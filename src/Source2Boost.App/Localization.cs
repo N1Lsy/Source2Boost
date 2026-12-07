@@ -1,4 +1,4 @@
-namespace GhostyVdom.App;
+namespace Source2Boost.App;
 
 /// <summary>Сервис локализации RU/UK/EN с переключением на лету.</summary>
 public static class Loc
