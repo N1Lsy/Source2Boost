@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         Title="GhostyVdomProject" Height="760" Width="1120"
-        Icon="icon.ico"
+        Icon="pack://application:,,,/icon.ico"
         MinHeight="600" MinWidth="900"
         ExtendsContentIntoTitleBar="True"
         WindowBackdropType="None"
