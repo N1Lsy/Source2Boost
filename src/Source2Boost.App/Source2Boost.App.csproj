@@ -11,9 +11,9 @@
     <RootNamespace>Source2Boost.App</RootNamespace>
     <AssemblyName>GhostyVdom</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Product>GhostyVdom</Product>
+    <Product>GhostyVdomProject</Product>
     <Version>1.2.0</Version>
-    <Company>GhostyVdom</Company>
+    <Company>GhostyVdomProject</Company>
     <ApplicationIcon>icon.ico</ApplicationIcon>
     <!-- WFAC010: WinForms предлагает вынести DPI из манифеста, но манифест нужен WPF — глушим. -->
     <NoWarn>$(NoWarn);WFAC010</NoWarn>
