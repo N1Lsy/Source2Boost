@@ -368,7 +368,7 @@
                                 Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource Accent}" BorderThickness="2">
                             <ui:SymbolIcon Symbol="Gauge24" FontSize="52" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
-                        <TextBlock x:Name="TxtWelcomeTitle" Text="Source2Boost" FontSize="30" FontWeight="Bold" Foreground="{DynamicResource Text}" HorizontalAlignment="Center" />
+                        <TextBlock x:Name="TxtWelcomeTitle" Text="GhostyVdom" FontSize="30" FontWeight="Bold" Foreground="{DynamicResource Text}" HorizontalAlignment="Center" />
                         <TextBlock x:Name="TxtWelcomeSub" TextWrapping="Wrap" TextAlignment="Center" FontSize="14" Foreground="{DynamicResource Text2}" Margin="0,8,0,26" MaxWidth="460"
                                    Text="Начнём со сканирования системы: найдём слабые места, подберём план оптимизации и покажем, что стоит сделать вручную." />
                         <Button x:Name="BtnWelcomeScan" Click="WelcomeScan_Click" Cursor="Hand" BorderThickness="0" Padding="26,14" Foreground="White" FontSize="15.5" FontWeight="SemiBold" HorizontalAlignment="Center">
@@ -1003,7 +1003,7 @@
                                            HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                     </Grid>
-                    <TextBlock Text="Source2Boost" FontSize="21" FontWeight="Bold" Margin="0,26,0,0"
+                    <TextBlock Text="GhostyVdom" FontSize="21" FontWeight="Bold" Margin="0,26,0,0"
                                HorizontalAlignment="Center" Foreground="{DynamicResource Text}" />
                     <TextBlock x:Name="TxtLoading" Text="Сканирую систему…" Margin="0,7,0,0"
                                HorizontalAlignment="Center" FontSize="13.5" Foreground="{DynamicResource Text2}" />
