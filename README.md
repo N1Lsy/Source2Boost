@@ -1,16 +1,16 @@
-# Source2Boost
+# GhostyVdom
 
 Оптимизатор Counter-Strike 2 для максимума FPS и ровного фреймтайма — **на любом железе**, от старого i7-6700 до топового Ryzen 7800X3D. Понятен новичку, красивый минималистичный интерфейс (Fluent), русский / українська / English.
 
-> **Не только для слабых ПК.** Source 2 упирается в один поток и в топологию CPU, поэтому даже мощная система может дёргаться или недодавать FPS (условно 300 вместо 500). Source2Boost лечит именно это: подбирает профиль под конкретное железо, сажает CS2 на быстрые ядра/кэш-CCD и сглаживает фреймтайм — а не просто «отключает службы, как все».
+> **Не только для слабых ПК.** Source 2 упирается в один поток и в топологию CPU, поэтому даже мощная система может дёргаться или недодавать FPS (условно 300 вместо 500). GhostyVdom лечит именно это: подбирает профиль под конкретное железо, сажает CS2 на быстрые ядра/кэш-CCD и сглаживает фреймтайм — а не просто «отключает службы, как все».
 
-![Source2Boost](docs/app-screenshot.png)
+![GhostyVdom](docs/app-screenshot.png)
 
 ## Чем отличается от `cs2-omz` и `CS2 Ultimate Optimization`
 
-Это не «то же самое в обёртке». Консольные скрипты применяют фиксированный список твиков и уходят. Source2Boost — приложение, которое **измеряет, адаптируется и умеет всё откатить**:
+Это не «то же самое в обёртке». Консольные скрипты применяют фиксированный список твиков и уходят. GhostyVdom — приложение, которое **измеряет, адаптируется и умеет всё откатить**:
 
-| Возможность | cs2-omz / Ultimate Optimization | **Source2Boost** |
+| Возможность | cs2-omz / Ultimate Optimization | **GhostyVdom** |
 |---|:---:|:---:|
 | Бенчмарк FPS + 1% low (карта из Мастерской), режим «до/после» | ❌ | ✅ |
 | Профиль подбирается под конкретное железо (классификатор) | ❌ | ✅ |
@@ -41,8 +41,8 @@ C# / .NET 8 · WPF + WPF-UI (Fluent) · PresentMon · установщик Inno 
 ## Структура
 
 ```
-src/Source2Boost.App    WPF-интерфейс (Fluent), ViewModels, локализация
-src/Source2Boost.Core   движок твиков, детект железа, CS2-конфиги, бэкап/откат
+src/GhostyVdom.App    WPF-интерфейс (Fluent), ViewModels, локализация
+src/GhostyVdom.Core   движок твиков, детект железа, CS2-конфиги, бэкап/откат
 tools/                  PresentMon (мониторинг фреймтайма)
 installer/              скрипт Inno Setup
 docs/                   TWEAKS.md — каталог твиков + прочая документация
@@ -55,10 +55,10 @@ Windows 10/11 x64. Программа запрашивает права адми
 ## Сборка
 
 ```powershell
-dotnet build Source2Boost.sln -c Release
+dotnet build GhostyVdom.sln -c Release
 # сборка установщика:
-dotnet publish src/Source2Boost.App/Source2Boost.App.csproj -c Release -r win-x64 --self-contained true -o publish
-& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\Source2Boost.iss
+dotnet publish src/GhostyVdom.App/GhostyVdom.App.csproj -c Release -r win-x64 --self-contained true -o publish
+& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\GhostyVdom.iss
 ```
 
 ## Статус
