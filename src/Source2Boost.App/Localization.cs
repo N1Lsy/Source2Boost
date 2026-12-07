@@ -1,4 +1,4 @@
-namespace Source2Boost.App;
+namespace GhostyVdom.App;
 
 /// <summary>Сервис локализации RU/UK/EN с переключением на лету.</summary>
 public static class Loc
@@ -118,9 +118,9 @@ public static class Loc
 
         ["nav.settings"]     = new("Настройки", "Налаштування", "Settings"),
         ["settings.title"]   = new("Настройки", "Налаштування", "Settings"),
-        ["settings.sub"]     = new("Автоматизация: пусть Source2Boost сам держит оптимизацию и включает игровой режим при старте CS2.",
-                                   "Автоматизація: хай Source2Boost сам тримає оптимізацію й вмикає ігровий режим при старті CS2.",
-                                   "Automation: let Source2Boost keep the optimization enforced and switch on game mode when CS2 starts."),
+        ["settings.sub"]     = new("Автоматизация: пусть GhostyVdom сам держит оптимизацию и включает игровой режим при старте CS2.",
+                                   "Автоматизація: хай GhostyVdom сам тримає оптимізацію й вмикає ігровий режим при старті CS2.",
+                                   "Automation: let GhostyVdom keep the optimization enforced and switch on game mode when CS2 starts."),
         ["auto.start.title"] = new("Запускать с Windows", "Запускати з Windows", "Start with Windows"),
         ["auto.start.desc"]  = new("Тихо стартует при входе (свёрнутым), чтобы следить за запуском CS2.",
                                    "Тихо стартує при вході (згорнутим), щоб стежити за запуском CS2.",
@@ -140,9 +140,9 @@ public static class Loc
         ["error.body"]       = new("Код ошибки: {0}\n\nПришли этот код разработчику — по нему в журнале найдутся все подробности.\n\nЧто произошло: {1}\n\nЖурнал: {2}",
                                    "Код помилки: {0}\n\nНадішли цей код розробнику — за ним у журналі знайдуться всі подробиці.\n\nЩо сталося: {1}\n\nЖурнал: {2}",
                                    "Error code: {0}\n\nSend this code to the developer — it locates the full details in the log.\n\nWhat happened: {1}\n\nLog: {2}"),
-        ["error.crash"]      = new("Source2Boost столкнулся с ошибкой, но продолжит работу.\n\nКод ошибки: {0}\n\nПришли этот код разработчику — по нему в журнале найдутся подробности. Если приложение ведёт себя странно, перезапусти его.\n\nЖурнал: {1}",
-                                   "Source2Boost зіткнувся з помилкою, але продовжить роботу.\n\nКод помилки: {0}\n\nНадішли цей код розробнику — за ним у журналі знайдуться подробиці. Якщо застосунок поводиться дивно, перезапусти його.\n\nЖурнал: {1}",
-                                   "Source2Boost hit an error but will keep running.\n\nError code: {0}\n\nSend this code to the developer — it locates the details in the log. If the app behaves oddly, restart it.\n\nLog: {1}"),
+        ["error.crash"]      = new("GhostyVdom столкнулся с ошибкой, но продолжит работу.\n\nКод ошибки: {0}\n\nПришли этот код разработчику — по нему в журнале найдутся подробности. Если приложение ведёт себя странно, перезапусти его.\n\nЖурнал: {1}",
+                                   "GhostyVdom зіткнувся з помилкою, але продовжить роботу.\n\nКод помилки: {0}\n\nНадішли цей код розробнику — за ним у журналі знайдуться подробиці. Якщо застосунок поводиться дивно, перезапусти його.\n\nЖурнал: {1}",
+                                   "GhostyVdom hit an error but will keep running.\n\nError code: {0}\n\nSend this code to the developer — it locates the details in the log. If the app behaves oddly, restart it.\n\nLog: {1}"),
 
         ["update.title"]     = new("Обновления", "Оновлення", "Updates"),
         ["update.version"]   = new("Версия", "Версія", "Version"),
