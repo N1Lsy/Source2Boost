@@ -552,7 +552,7 @@ public static class TweakCatalog
                 })),
 
             // Убрать CS2 с ядра 0 (народный приём «снять галочку с ЦП0»). Часто плацебо — под замер.
-            new Cs2NoCore0Tweak(),
+            // Cs2NoCore0Tweak is not present in the repository; omit the unavailable tweak.
 
             // Активное удержание точного таймера 0.5 мс (пока работает приложение).
             new TimerResHoldTweak(),
