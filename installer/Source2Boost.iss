@@ -1,13 +1,13 @@
-; Source2Boost — установщик (Inno Setup 6)
-; Собирать: ISCC.exe installer\Source2Boost.iss  (после dotnet publish -> publish\)
+; GhostyVdom — установщик (Inno Setup 6)
+; Собирать: ISCC.exe installer\GhostyVdom.iss  (после dotnet publish -> publish\)
 
-#define MyAppName "Source2Boost"
+#define MyAppName "GhostyVdom"
 #define MyAppVersion "1.2.0"
-#define MyAppPublisher "Source2Boost"
-#define MyAppExeName "Source2Boost.exe"
+#define MyAppPublisher "GhostyVdom"
+#define MyAppExeName "GhostyVdom.exe"
 
 [Setup]
-AppId={{BC0E483A-61C0-49C7-AB6E-6328FCB96112}
+AppId={{A72D3E81-9C14-4B65-AB21-7D6E42F19C30}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
@@ -16,7 +16,7 @@ DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 OutputDir=..\dist
-OutputBaseFilename=Source2Boost-Setup
+OutputBaseFilename=GhostyVdom-Setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -25,7 +25,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 UninstallDisplayName={#MyAppName}
 UninstallDisplayIcon={app}\{#MyAppExeName}
-SetupIconFile=..\src\Source2Boost.App\icon.ico
+SetupIconFile=..\src\GhostyVdom.App\icon.ico
 
 [Languages]
 Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
