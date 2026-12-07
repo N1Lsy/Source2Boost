@@ -14,7 +14,7 @@ namespace Source2Boost.App;
 
 public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
 {
-    private static readonly Color AccentColor = Color.FromRgb(0xFF, 0x6A, 0x2B);
+    private static readonly Color AccentColor = Color.FromRgb(0x43, 0xBD, 0xF5);
 
     /// <summary>Владелец состояния и бизнес-логики (MVVM). Code-behind остаётся тонкой View-обвязкой.</summary>
     private readonly ViewModels.MainViewModel _vm = new();
@@ -198,7 +198,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     }
 
     private void ApplyAccent() =>
-        ApplicationAccentColorManager.Apply(_dark ? AccentColor : Color.FromRgb(0xE8, 0x5D, 0x1A),
+        ApplicationAccentColorManager.Apply(_dark ? AccentColor : Color.FromRgb(0x16, 0x78, 0xC8),
                                             ApplicationThemeManager.GetAppTheme());
 
     /// <summary>Закрытие окна не завершает приложение, а сворачивает в трей (сторож CS2 продолжает
@@ -209,7 +209,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         base.OnClosing(e);
     }
 
-    // ---------- Тема: живая смена тёплой палитры ----------
+    // ---------- Тема: живая смена Blue Ocean palette ----------
     private bool _dark = true;
 
     private static Color Hex(string h)
@@ -232,23 +232,19 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         _dark = dark;
         if (dark)
         {
-            SetBrush("Bg", "#14110D");   SetBrush("Side", "#17130D"); SetBrush("Surface", "#1D1811");
-            SetBrush("Card", "#241E16"); SetBrush("Line", "#332B20");
-            // Muted осветлён с #8D8069: тот давал 4.26:1 на карточке — ниже нормы 4.5:1
-            // для мелкого текста (подписи карточек, чипы). #988A72 = 4.88 на Card, 5.47 на Side.
-            SetBrush("Text", "#F3EDE2"); SetBrush("Text2", "#BCAE9B"); SetBrush("Muted", "#988A72");
-            SetBrush("Accent", "#FF6A2B"); SetBrush("AccentSoft", "#33FF6A2B");
-            SetBrush("Good", "#45D68A"); SetBrush("Warn", "#F5C53D"); SetBrush("Crit", "#FF6B6F");
+            SetBrush("Bg", "#0B1220");   SetBrush("Side", "#0E192B"); SetBrush("Surface", "#122238");
+            SetBrush("Card", "#172B43"); SetBrush("Line", "#29415E");
+            SetBrush("Text", "#F1F7FF"); SetBrush("Text2", "#B7C9DD"); SetBrush("Muted", "#91A8C0");
+            SetBrush("Accent", "#43BDF5"); SetBrush("AccentSoft", "#3343BDF5");
+            SetBrush("Good", "#48D6A0"); SetBrush("Warn", "#F2C66D"); SetBrush("Crit", "#FF7185");
         }
         else
         {
-            SetBrush("Bg", "#F7F1E7");   SetBrush("Side", "#F0E7D8"); SetBrush("Surface", "#FCF8F1");
-            SetBrush("Card", "#FFFFFF"); SetBrush("Line", "#E4D8C5");
-            // Muted затемнён с #9A8C74: тот давал всего 3.29:1 на белой карточке — заметно ниже
-            // нормы. #71654E = 5.72 на Card, 4.66 на боковой панели.
-            SetBrush("Text", "#26201A"); SetBrush("Text2", "#6E6150"); SetBrush("Muted", "#71654E");
-            SetBrush("Accent", "#E85D1A"); SetBrush("AccentSoft", "#22E85D1A");
-            SetBrush("Good", "#1F9D57"); SetBrush("Warn", "#C0850A"); SetBrush("Crit", "#DC4448");
+            SetBrush("Bg", "#F2F7FC");   SetBrush("Side", "#E8F0F8"); SetBrush("Surface", "#F8FBFF");
+            SetBrush("Card", "#FFFFFF"); SetBrush("Line", "#D6E3F0");
+            SetBrush("Text", "#17283D"); SetBrush("Text2", "#4F6680"); SetBrush("Muted", "#627A94");
+            SetBrush("Accent", "#1678C8"); SetBrush("AccentSoft", "#221678C8");
+            SetBrush("Good", "#16885A"); SetBrush("Warn", "#A96A0A"); SetBrush("Crit", "#C83D55");
         }
         ApplicationThemeManager.Apply(dark ? ApplicationTheme.Dark : ApplicationTheme.Light);
         ApplyAccent();
