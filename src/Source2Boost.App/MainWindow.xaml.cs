@@ -516,8 +516,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private void EnsureWatcher()
     {
         bool affinity = Ctx().Backup.LoadState(Cs2AffinityTweak.StateKey) == "1";
-        bool noCore0 = Ctx().Backup.LoadState(Cs2NoCore0Tweak.StateKey) == "1";
-        bool on = AutoGameToggle?.IsChecked == true || affinity || noCore0;
+        bool on = AutoGameToggle?.IsChecked == true || affinity;
         if (on && _cs2Watch is null)
         {
             _cs2WasRunning = PresentMonService.IsCs2Running();
@@ -565,10 +564,9 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         // Аффинити переприменяем КАЖДЫЙ тик, пока CS2 живёт: движок иногда сбрасывает маску.
         // Общая маска учитывает оба твика сразу (топология + «без ЦП0»), чтобы не конфликтовали.
         bool topo = Ctx().Backup.LoadState(Cs2AffinityTweak.StateKey) == "1";
-        bool noCore0 = Ctx().Backup.LoadState(Cs2NoCore0Tweak.StateKey) == "1";
-        if (running && (topo || noCore0))
+        if (running && topo)
         {
-            var mask = Cs2Affinity.DesiredMask(_hw, topo, noCore0);
+            var mask = Cs2Affinity.DesiredMask(_hw, topo, noCore0: false);
             if (mask != 0) await Task.Run(() => Cs2Affinity.Apply(mask));
         }
     }
