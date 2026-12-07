@@ -11,7 +11,7 @@ namespace Source2Boost.App;
 /// </summary>
 internal static class AutoStartService
 {
-    private const string TaskName = "Source2Boost_Autostart";
+    private const string TaskName = "GhostyVdom_Autostart";
 
     public static bool IsEnabled()
     {
