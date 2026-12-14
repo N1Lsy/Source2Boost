@@ -153,11 +153,8 @@
                             <!-- фон выделения (управляется кодом через Background) -->
                             <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="9" />
                             <!-- hover-подсветка отдельным слоем (анимируем Color кисти) -->
-                            <Border x:Name="hover" CornerRadius="9" IsHitTestVisible="False">
-                                <Border.Background>
-                                    <SolidColorBrush x:Name="hbg" Color="#0043BDF5" />
-                                </Border.Background>
-                            </Border>
+                            <Border x:Name="hover" CornerRadius="9" IsHitTestVisible="False"
+                                    Background="{DynamicResource AccentSoft}" Opacity="0" />
                             <!-- акцентная полоска слева -->
                             <Border x:Name="bar" Width="3" Height="16" CornerRadius="2"
                                     HorizontalAlignment="Left" VerticalAlignment="Center" Margin="3,0,0,0"
@@ -174,7 +171,7 @@
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <ColorAnimation Storyboard.TargetName="hbg" Storyboard.TargetProperty="Color" To="#2E43BDF5" Duration="0:0:0.16" />
+                                            <DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.16" />
                                             <DoubleAnimation Storyboard.TargetName="navsc" Storyboard.TargetProperty="ScaleX" To="1.025" Duration="0:0:0.16"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
                                             <DoubleAnimation Storyboard.TargetName="navsc" Storyboard.TargetProperty="ScaleY" To="1.025" Duration="0:0:0.16"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
                                             <DoubleAnimation Storyboard.TargetName="bar" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.16" />
@@ -185,7 +182,7 @@
                                 <Trigger.ExitActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <ColorAnimation Storyboard.TargetName="hbg" Storyboard.TargetProperty="Color" To="#0043BDF5" Duration="0:0:0.22" />
+                                            <DoubleAnimation Storyboard.TargetName="hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
                                             <DoubleAnimation Storyboard.TargetName="navsc" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.20"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
                                             <DoubleAnimation Storyboard.TargetName="navsc" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.20"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
                                             <DoubleAnimation Storyboard.TargetName="bar" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.20" />
