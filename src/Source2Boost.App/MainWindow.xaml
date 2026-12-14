@@ -232,6 +232,8 @@
                     <Setter Property="Foreground" Value="{DynamicResource Crit}" /></DataTrigger>
                 <DataTrigger Binding="{Binding ChipForegroundKey}" Value="Muted">
                     <Setter Property="Foreground" Value="{DynamicResource Muted}" /></DataTrigger>
+                <DataTrigger Binding="{Binding ChipForegroundKey}" Value="Accent">
+                    <Setter Property="Foreground" Value="{DynamicResource Accent}" /></DataTrigger>
             </Style.Triggers>
         </Style>
 
