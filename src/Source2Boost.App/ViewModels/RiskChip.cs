@@ -8,28 +8,29 @@ namespace Source2Boost.App.ViewModels;
 /// списков «Твики» и «Откат», чтобы одинаковый вид не дублировался в двух местах.</summary>
 public static class RiskChip
 {
-    public static (string Text, Brush Background, string ForegroundKey) For(RiskLevel risk) => risk switch
-    {
-        RiskLevel.Safe   => (Loc.T("risk.safe"),    ThemeSoft("GoodSoft", 0x32, 0xCD, 0x32), "Good"),
-        RiskLevel.Medium => (Loc.T("risk.medium"),  ThemeSoft("WarnSoft", 0xF5, 0xC5, 0x3D), "Warn"),
-        RiskLevel.High   => (Loc.T("risk.high"),    ThemeSoft("CritSoft", 0xFF, 0x6B, 0x6F), "Crit"),
-        _                => (Loc.T("risk.extreme"), ThemeSoft("CritSoft", 0xC0, 0x1F, 0x4A), "Crit"),
-    };
+    public static (string Text, Brush Background, string ForegroundKey) For(RiskLevel risk)
+        => (risk switch
+        {
+            RiskLevel.Safe => Loc.T("risk.safe"),
+            RiskLevel.Medium => Loc.T("risk.medium"),
+            RiskLevel.High => Loc.T("risk.high"),
+            _ => Loc.T("risk.extreme"),
+        }, ThemeAccentSoft(), "Accent");
 
     public static (string Text, Brush Background, string ForegroundKey) Soon()
-        => (Loc.T("risk.soon"), ThemeSoft("MutedSoft", 0x8D, 0x80, 0x69), "Muted");
+        => (Loc.T("risk.soon"), ThemeAccentSoft(), "Accent");
 
-    /// <summary>Бейдж «эксперимент» (Лаборатория) — фиолетовый, отличается от риск-чипов.</summary>
     public static (string Text, Brush Background, string ForegroundKey) Experimental()
-        => (Loc.T("risk.experimental"), ThemeSoft("AccentSoft", 0x9B, 0x6D, 0xFF), "Accent");
+        => (Loc.T("risk.experimental"), ThemeAccentSoft(), "Accent");
 
-    private static Brush ThemeSoft(string resourceKey, byte r, byte g, byte b)
+    private static Brush ThemeAccentSoft()
     {
-        // Use the active theme's semantic color for each category chip.
-        if (Application.Current?.Resources[resourceKey] is Brush themed)
+        // Palette resources are declared in MainWindow.Resources, not Application.Resources.
+        // Resolve from the live main window so each chip uses the currently selected theme.
+        if (Application.Current?.MainWindow?.TryFindResource("AccentSoft") is Brush themed)
             return themed;
 
-        var fallback = new SolidColorBrush(Color.FromArgb(51, r, g, b));
+        var fallback = new SolidColorBrush(Color.FromArgb(51, 67, 189, 245));
         fallback.Freeze();
         return fallback;
     }
