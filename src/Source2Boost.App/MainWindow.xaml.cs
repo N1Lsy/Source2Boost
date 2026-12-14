@@ -1343,7 +1343,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     // ---------- Экран «Твики» из каталога ----------
     // Список привязан к _vm.Tweaks (ItemsControl + DataTemplate в XAML). Мгновенная отрисовка
     // из кэша + фоновая сверка реального состояния живут в MainViewModel.BuildTweaksAsync.
-    private async void BuildTweaks() { await _vm.BuildTweaksAsync(Loc.Lang); RefreshTweaksUpsell(); }
+    private async void BuildTweaks() { await _vm.BuildTweaksAsync(Loc.Lang); RefreshTweaksUpsell(); RefreshLab(); }
 
     /// <summary>Открыть раздел «Настройки» (там активация Pro/промокод).</summary>
     private void GoPro_Click(object sender, RoutedEventArgs e) => ShowPanel("settings");
