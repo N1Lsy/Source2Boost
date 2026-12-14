@@ -48,6 +48,7 @@ public partial class MainWindow
         SetBrush("Bg",p.Bg); SetBrush("Side",p.Side); SetBrush("Surface",p.Surface); SetBrush("Card",p.Card); SetBrush("Line",p.Line);
         SetBrush("Text",p.Text); SetBrush("Text2",p.Text2); SetBrush("Muted",p.Muted); SetBrush("Accent",p.Accent); SetBrush("AccentSoft",p.AccentSoft);
         SetBrush("Good",p.Good); SetBrush("Warn",p.Warn); SetBrush("Crit",p.Crit);
+        UpdateThemeDerivedBrushes(p.Accent, p.Bg, p.Good, p.Warn, p.Crit, p.Muted);
         ApplicationThemeManager.Apply(p.Dark ? Wpf.Ui.Appearance.ApplicationTheme.Dark : Wpf.Ui.Appearance.ApplicationTheme.Light);
         ApplyAccent(); RecolorNav(); RefreshBoostHighlight();
         if (_themeUiReady) Ctx().Backup.SaveState("ui-theme", key);
@@ -65,13 +66,34 @@ public partial class MainWindow
         string muted = _dark ? "#91A8C0" : "#657487";
         SetBrush("Bg",bg); SetBrush("Side",Mix(bg,card,0.45)); SetBrush("Surface",Mix(bg,card,0.65)); SetBrush("Card",card); SetBrush("Line",Mix(card,accent,0.28));
         SetBrush("Text",text); SetBrush("Text2",text2); SetBrush("Muted",muted); SetBrush("Accent",accent); SetBrush("AccentSoft","#33"+accent.TrimStart('#'));
-        SetBrush("Good",_dark ? "#48D6A0" : "#247A57"); SetBrush("Warn",_dark ? "#F2C66D" : "#91620C"); SetBrush("Crit",_dark ? "#FF7185" : "#B53F53");
+        string good = _dark ? "#48D6A0" : "#247A57";
+        string warn = _dark ? "#F2C66D" : "#91620C";
+        string crit = _dark ? "#FF7185" : "#B53F53";
+        SetBrush("Good",good); SetBrush("Warn",warn); SetBrush("Crit",crit);
+        UpdateThemeDerivedBrushes(accent, bg, good, warn, crit, muted);
         ApplicationThemeManager.Apply(_dark ? Wpf.Ui.Appearance.ApplicationTheme.Dark : Wpf.Ui.Appearance.ApplicationTheme.Light); ApplyAccent(); RecolorNav(); RefreshBoostHighlight();
         if (_themeUiReady)
         {
             Ctx().Backup.SaveState("ui-theme","custom"); Ctx().Backup.SaveState("ui-custom-bg",bg); Ctx().Backup.SaveState("ui-custom-card",card); Ctx().Backup.SaveState("ui-custom-accent",accent);
             TxtThemeStatus.Text = "Тема применена"; TxtThemeStatus.Foreground = (Brush)FindResource("Good");
         }
+    }
+
+
+    private void UpdateThemeDerivedBrushes(string accent, string bg, string good, string warn, string crit, string muted)
+    {
+        SetBrush("GoodSoft", "#33" + good.TrimStart('#'));
+        SetBrush("WarnSoft", "#33" + warn.TrimStart('#'));
+        SetBrush("CritSoft", "#33" + crit.TrimStart('#'));
+        SetBrush("MutedSoft", "#33" + muted.TrimStart('#'));
+
+        var gradient = new LinearGradientBrush(Hex(accent), Hex(Mix(accent, bg, 0.30)), new Point(0, 0), new Point(1, 1));
+        gradient.Freeze();
+        Resources["AccentGrad"] = gradient;
+        
+        // Recreate list view models so their semantic chips use the newly selected palette.
+        BuildTweaks();
+        if (_activePanelId == "restore") BuildRestore();
     }
 
     private static bool IsDarkColor(string hex)
