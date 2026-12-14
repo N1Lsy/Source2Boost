@@ -26,9 +26,13 @@
         <SolidColorBrush x:Key="Good"      Color="#48D6A0" />
         <SolidColorBrush x:Key="Warn"      Color="#F2C66D" />
         <SolidColorBrush x:Key="Crit"      Color="#FF7185" />
+        <SolidColorBrush x:Key="GoodSoft"  Color="#3348D6A0" />
+        <SolidColorBrush x:Key="WarnSoft"  Color="#33F2C66D" />
+        <SolidColorBrush x:Key="CritSoft"  Color="#33FF7185" />
+        <SolidColorBrush x:Key="MutedSoft" Color="#3391A8C0" />
         <LinearGradientBrush x:Key="AccentGrad" StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Color="#2474CB" Offset="0" />
-            <GradientStop Color="#1D5DB8" Offset="1" />
+            <GradientStop Color="#43BDF5" Offset="0" />
+            <GradientStop Color="#2474CB" Offset="1" />
         </LinearGradientBrush>
 
         <!-- ==== Анимации взаимодействия с кнопками ====
@@ -380,7 +384,7 @@
                         <Button x:Name="BtnWelcomeScan" Click="WelcomeScan_Click" Cursor="Hand" BorderThickness="0" Padding="26,14" Foreground="White" FontSize="15.5" FontWeight="SemiBold" HorizontalAlignment="Center">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
-                                    <Border Background="{StaticResource AccentGrad}" CornerRadius="13" Padding="{TemplateBinding Padding}">
+                                    <Border Background="{DynamicResource AccentGrad}" CornerRadius="13" Padding="{TemplateBinding Padding}">
                                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                                     </Border>
                                 </ControlTemplate>
