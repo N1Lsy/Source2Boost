@@ -1234,7 +1234,6 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     // ---------- Локализация текста ----------
     private void ApplyTexts()
     {
-        TxtBrandSub.Text = Loc.T("brand.sub");
         TxtNavDash.Text = Loc.T("nav.dash");
         TxtNavBoost.Text = Loc.T("nav.boost");
         TxtNavTweaks.Text = Loc.T("nav.tweaks");
