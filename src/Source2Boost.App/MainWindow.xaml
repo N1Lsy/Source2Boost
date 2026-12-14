@@ -478,7 +478,7 @@
                             <Button x:Name="BtnOptimize" Click="Optimize_Click" Cursor="Hand" BorderThickness="0" Padding="20,11" Foreground="White" FontSize="14" FontWeight="SemiBold">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
-                                        <Border Background="{StaticResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}">
+                                        <Border Background="{DynamicResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}">
                                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                                         </Border>
                                     </ControlTemplate>
@@ -508,7 +508,7 @@
                             <Button x:Name="BtnApplySelected" Click="ApplySelected_Click" Cursor="Hand" BorderThickness="0" Padding="18,10" Foreground="White" FontSize="13.5" FontWeight="SemiBold">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
-                                        <Border Background="{StaticResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}">
+                                        <Border Background="{DynamicResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}">
                                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                                         </Border>
                                     </ControlTemplate>
@@ -552,7 +552,7 @@
                             <Button x:Name="BtnApplyLab" Click="ApplyLab_Click" Cursor="Hand" BorderThickness="0" Padding="18,10" Foreground="White" FontSize="13.5" FontWeight="SemiBold">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
-                                        <Border Background="{StaticResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}">
+                                        <Border Background="{DynamicResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}">
                                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                                         </Border>
                                     </ControlTemplate>
@@ -689,7 +689,7 @@
                                     <Button x:Name="BtnAutoBench" Click="AutoBench_Click" Cursor="Hand" BorderThickness="0" Padding="18,10" Foreground="White" FontSize="13.5" FontWeight="SemiBold">
                                         <Button.Template>
                                             <ControlTemplate TargetType="Button">
-                                                <Border Background="{StaticResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}">
+                                                <Border Background="{DynamicResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}">
                                                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                                                 </Border>
                                             </ControlTemplate>
@@ -773,7 +773,7 @@
                                     <Button x:Name="BtnInstallAutoexec" Click="InstallAutoexec_Click" Cursor="Hand" BorderThickness="0" Padding="18,10" Foreground="White" FontSize="13.5" FontWeight="SemiBold">
                                         <Button.Template>
                                             <ControlTemplate TargetType="Button">
-                                                <Border Background="{StaticResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}">
+                                                <Border Background="{DynamicResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}">
                                                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                                                 </Border>
                                             </ControlTemplate>
@@ -800,7 +800,7 @@
                                     <Button x:Name="BtnApplyVideo" Click="ApplyVideo_Click" Cursor="Hand" BorderThickness="0" Padding="18,10" Foreground="White" FontSize="13.5" FontWeight="SemiBold">
                                         <Button.Template>
                                             <ControlTemplate TargetType="Button">
-                                                <Border Background="{StaticResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}">
+                                                <Border Background="{DynamicResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}">
                                                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                                                 </Border>
                                             </ControlTemplate>
@@ -831,7 +831,7 @@
                             <Button x:Name="BtnRestoreRevertAll" Click="RestoreRevertAll_Click" IsEnabled="{Binding HasRestoreItems}" Cursor="Hand" BorderThickness="0" Padding="18,10" Foreground="White" FontSize="13.5" FontWeight="SemiBold">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
-                                        <Border Background="{StaticResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}">
+                                        <Border Background="{DynamicResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}">
                                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                                         </Border>
                                     </ControlTemplate>
