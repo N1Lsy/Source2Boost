@@ -26,7 +26,7 @@ public static class RiskChip
     private static Brush ThemeSoft(string resourceKey, byte r, byte g, byte b)
     {
         // Use the active theme's semantic color for each category chip.
-        if (Application.Current?.TryFindResource(resourceKey) is Brush themed)
+        if (Application.Current?.Resources[resourceKey] is Brush themed)
             return themed;
 
         var fallback = new SolidColorBrush(Color.FromArgb(51, r, g, b));
