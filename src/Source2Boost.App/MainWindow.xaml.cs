@@ -54,7 +54,6 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             Loc.Set(CmbLang.SelectedIndex switch { 1 => "uk", 2 => "en", _ => "ru" });
         Loc.Changed += () => { ApplyTexts(); BuildTweaks(); };
 
-        BtnTheme.Click += (_, _) => ApplyPalette(!_dark);
 
         Loaded += async (_, _) =>
         {
@@ -329,6 +328,21 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         ShowPanel("dash");
     }
 
+    private void OpenFunPay_Click(object sender, RoutedEventArgs e)
+        => OpenExternal("https://funpay.com/users/5822711/");
+
+    private void OpenPlayerOk_Click(object sender, RoutedEventArgs e)
+        => OpenExternal("https://playerok.com/profile/zanketsq/products");
+
+    private static void OpenExternal(string url)
+    {
+        try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Не удалось открыть ссылку. " + ex.Message, "GhostyVdomProject",
+                MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
     /// <summary>Строит «Диагноз» (вердикт узкого места) и список «Что можно улучшить».</summary>
     private void BuildDashboard()
     {
@@ -338,6 +352,16 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         TxtDiagTitle.Text = v.Headline.For(Loc.Lang);
         TxtDiagMsg.Text = v.Summary.For(Loc.Lang);
 
+        // Полная сводка железа на главной странице.
+        HomeCpu.Text = string.IsNullOrWhiteSpace(_hw.CpuName) ? "Не определён" : _hw.CpuShort;
+        HomeCpuMeta.Text = _hw.CpuCores + " ядер · " + _hw.CpuThreads + " потоков";
+        HomeGpu.Text = string.IsNullOrWhiteSpace(_hw.GpuName) ? "Не определена" : _hw.GpuShort;
+        HomeGpuMeta.Text = string.IsNullOrWhiteSpace(_hw.GpuVendor) ? "Видеоустройство" : _hw.GpuVendor;
+        HomeRam.Text = _hw.RamGb > 0 ? _hw.RamGb + " ГБ" : "Не определена";
+        HomeRamMeta.Text = (_hw.RamSpeedMhz > 0 ? _hw.RamSpeedMhz + " МГц" : "частота неизвестна") + " · " + _hw.RamModules + " модул.";
+        HomeMonitor.Text = _hw.MonitorCount + " шт. · " + (_hw.MonitorHz > 0 ? _hw.MonitorHz + " Гц" : "частота неизвестна");
+        HomeWindows.Text = string.IsNullOrWhiteSpace(_hw.WindowsCaption) ? "Не определена" : _hw.WindowsCaption + " (сборка " + _hw.WindowsBuild + ")";
+        HomeDisk.Text = _hw.Cs2OnSsd switch { true => "SSD", false => "HDD", _ => "Не определён" };
         // Список «Что можно улучшить» привязан к _vm.Findings (ItemsControl + DataTemplate).
         _vm.Findings.Clear();
         foreach (var f in v.Findings)
@@ -1248,7 +1272,6 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         TxtWelcomeScan.Text = Loc.T("welcome.scan");
         TxtOptimize.Text = Loc.T("dash.optimize");
         BtnScan.Content = Loc.T("dash.scan");
-        BtnTheme.Content = Loc.T("theme");
         LblCpu.Text = Loc.T("spec.cpu");
         LblGpu.Text = Loc.T("spec.gpu");
         LblRam.Text = Loc.T("spec.ram");
