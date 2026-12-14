@@ -197,9 +197,12 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         return true;
     }
 
-    private void ApplyAccent() =>
-        ApplicationAccentColorManager.Apply(_dark ? AccentColor : Color.FromRgb(0x16, 0x78, 0xC8),
-                                            ApplicationThemeManager.GetAppTheme());
+    private void ApplyAccent()
+    {
+        // WPF-UI primary buttons (ui:Button, toggles, controls) must follow the selected custom palette.
+        var accent = (SolidColorBrush)FindResource("Accent");
+        ApplicationAccentColorManager.Apply(accent.Color, ApplicationThemeManager.GetAppTheme());
+    }
 
     /// <summary>Закрытие окна не завершает приложение, а сворачивает в трей (сторож CS2 продолжает
     /// работать в фоне). Реальный выход — из меню значка в трее («Выход»).</summary>
