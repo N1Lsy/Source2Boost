@@ -4,6 +4,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Source2Boost.App.ViewModels;
@@ -266,7 +267,28 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private void ShowPanel(string id)
     {
         foreach (var (key, panel) in _panels)
-            panel.Visibility = key == id ? Visibility.Visible : Visibility.Collapsed;
+        {
+            if (key != id)
+            {
+                panel.Visibility = Visibility.Collapsed;
+                continue;
+            }
+
+            // Мягкое появление активного экрана: короткий fade + небольшой подъём.
+            panel.Visibility = Visibility.Visible;
+            panel.Opacity = 1;
+            var slide = new TranslateTransform(0, 10);
+            panel.RenderTransform = slide;
+            panel.RenderTransformOrigin = new Point(0.5, 0.04);
+            panel.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(230))
+            {
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            });
+            slide.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(10, 0, TimeSpan.FromMilliseconds(300))
+            {
+                EasingFunction = new BackEase { EasingMode = EasingMode.EaseOut, Amplitude = 0.18 }
+            });
+        }
 
         _activePanelId = id;
         RecolorNav();
