@@ -313,6 +313,17 @@
 
         <Grid Grid.Row="1">
             <ScrollViewer Padding="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+            <!-- Единственная кнопка возврата: не восстанавливает верхнюю панель вкладок. -->
+            <Button x:Name="BtnHomeReturn" HorizontalAlignment="Left" VerticalAlignment="Center"
+                    Margin="0,0,0,12" Padding="13,8" Visibility="Collapsed" Click="HomeReturn_Click" Background="{DynamicResource Surface}" Foreground="{DynamicResource Text}"
+                    BorderBrush="{DynamicResource Line}" BorderThickness="1" Cursor="Hand">
+                <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon Symbol="Home24" FontSize="16" Foreground="{DynamicResource Accent}" Margin="0,0,8,0" />
+                    <TextBlock Text="На главную" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
                 <Grid Margin="22,18,22,24">
                     <!-- Первый запуск: приветствие + скан по центру -->
                     <StackPanel x:Name="PanelWelcome" Visibility="Collapsed" MaxWidth="560" HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -931,7 +942,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock x:Name="TxtProTierLabel" Text="Тариф:" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource Text}" VerticalAlignment="Center" />
                                     <Border x:Name="ChipTier" CornerRadius="20" Padding="10,3" Margin="8,0,0,0" Background="{DynamicResource AccentSoft}" VerticalAlignment="Center">
-                                        <TextBlock x:Name="TxtProTier" Text="Free" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource Accent}" />
+                                        <TextBlock x:Name="TxtProTier" Text="STANDARD" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource Accent}" />
                                     </Border>
                                     <TextBlock x:Name="TxtProTrial" FontSize="12" Foreground="{DynamicResource Text2}" Margin="10,0,0,0" VerticalAlignment="Center" />
                                 </StackPanel>
@@ -999,18 +1010,8 @@
                         </Border>
                     </StackPanel>
                 </Grid>
-            </ScrollViewer>
-
-            <!-- Единственная кнопка возврата: не восстанавливает верхнюю панель вкладок. -->
-            <Button x:Name="BtnHomeReturn" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Top"
-                    Margin="22,12,0,0" Padding="13,8" Visibility="Collapsed" Click="HomeReturn_Click"
-                    Panel.ZIndex="20" Background="{DynamicResource Card}" Foreground="{DynamicResource Text}"
-                    BorderBrush="{DynamicResource Line}" BorderThickness="1" Cursor="Hand">
-                <StackPanel Orientation="Horizontal">
-                    <ui:SymbolIcon Symbol="Home24" FontSize="16" Foreground="{DynamicResource Accent}" Margin="0,0,8,0" />
-                    <TextBlock Text="На главную" FontWeight="SemiBold" VerticalAlignment="Center" />
                 </StackPanel>
-            </Button>
+            </ScrollViewer>
 
             <!-- Стартовый оверлей загрузки: окно появляется мгновенно, детект железа идёт в фоне.
                  Сплошной фон (Bg) полностью перекрывает контент — под спиннером ничего не «просвечивает».
