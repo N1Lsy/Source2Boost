@@ -1001,6 +1001,17 @@
                 </Grid>
             </ScrollViewer>
 
+            <!-- Единственная кнопка возврата: не восстанавливает верхнюю панель вкладок. -->
+            <Button x:Name="BtnHomeReturn" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Top"
+                    Margin="22,12,0,0" Padding="13,8" Visibility="Collapsed" Click="HomeReturn_Click"
+                    Panel.ZIndex="20" Background="{DynamicResource Card}" Foreground="{DynamicResource Text}"
+                    BorderBrush="{DynamicResource Line}" BorderThickness="1" Cursor="Hand">
+                <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon Symbol="Home24" FontSize="16" Foreground="{DynamicResource Accent}" Margin="0,0,8,0" />
+                    <TextBlock Text="На главную" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
             <!-- Стартовый оверлей загрузки: окно появляется мгновенно, детект железа идёт в фоне.
                  Сплошной фон (Bg) полностью перекрывает контент — под спиннером ничего не «просвечивает».
                  Анимация: плавное появление + «дышащий» логотип + вращающееся акцентное кольцо. -->
