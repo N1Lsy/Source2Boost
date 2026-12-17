@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
+using System.Text.Json;
 using Source2Boost.Core;
 
 namespace Source2Boost.App;
@@ -37,7 +38,7 @@ internal static class GameBoostService
         "thunderbird", "epicgameslauncher", "battle.net", "riotclientux",
     };
 
-    private static string StateFile => Path.Combine(
+    private sealed record SuspendedProcess(int Pid, string Name, long StartTimeUtcTicks);\n\n    private static string StateFile => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "Source2Boost", "boost-suspended.txt");
 
@@ -47,7 +48,7 @@ internal static class GameBoostService
     /// <summary>Усыпить фоновые приложения + почистить standby. Возвращает (сколько усыплено, имена).</summary>
     public static (int count, string names) Boost()
     {
-        var suspended = new List<int>();
+        var suspended = new List<SuspendedProcess>();
         var names = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
         int self = Environment.ProcessId;
         foreach (var p in Process.GetProcesses())
@@ -65,7 +66,7 @@ internal static class GameBoostService
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(StateFile)!);
-            File.WriteAllLines(StateFile, suspended.Select(i => i.ToString()));
+            File.WriteAllText(StateFile, JsonSerializer.Serialize(suspended));
         }
         catch (Exception ex) { Logger.Error("boost: cannot write state", ex); }
 
@@ -82,12 +83,49 @@ internal static class GameBoostService
         int resumed = 0;
         try
         {
-            if (File.Exists(StateFile))
+            if (!File.Exists(StateFile)) return 0;
+
+            List<SuspendedProcess>? entries;
+            try
             {
-                foreach (var line in File.ReadAllLines(StateFile))
-                    if (int.TryParse(line.Trim(), out var pid) && ResumeProcess(pid)) resumed++;
-                File.Delete(StateFile);
+                entries = JsonSerializer.Deserialize<List<SuspendedProcess>>(File.ReadAllText(StateFile));
             }
+            catch (JsonException)
+            {
+                // Старый PID-only формат небезопасен: PID мог быть переиспользован.
+                // Не пытаемся вслепую возобновлять неизвестные процессы.
+                Logger.Warn("boost: legacy PID-only state ignored; refusing unsafe resume");
+                File.Delete(StateFile);
+                return 0;
+            }
+
+            var pending = new List<SuspendedProcess>();
+            foreach (var entry in entries ?? new())
+            {
+                try
+                {
+                    using var process = Process.GetProcessById(entry.Pid);
+                    // Защита от PID reuse: сверяем имя и точное время запуска.
+                    if (!string.Equals(process.ProcessName, entry.Name, StringComparison.OrdinalIgnoreCase) ||
+                        process.StartTime.ToUniversalTime().Ticks != entry.StartTimeUtcTicks)
+                        continue; // это уже другой процесс — не трогаем его
+
+                    if (ResumeProcess(entry.Pid)) resumed++;
+                    else pending.Add(entry); // не удалось разбудить — сохранить для следующей попытки
+                }
+                catch (ArgumentException)
+                {
+                    // Исходный процесс уже завершился — восстанавливать нечего.
+                }
+                catch (Exception ex)
+                {
+                    Logger.Warn($"boost: cannot verify/resume PID {entry.Pid}: {ex.Message}");
+                    pending.Add(entry);
+                }
+            }
+
+            if (pending.Count == 0) File.Delete(StateFile);
+            else File.WriteAllText(StateFile, JsonSerializer.Serialize(pending));
         }
         catch (Exception ex) { Logger.Error("boost: restore failed", ex); }
         Logger.Info($"boost: resumed {resumed} procs");
