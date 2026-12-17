@@ -293,7 +293,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         }
 
         _activePanelId = id;
-        BtnHomeReturn.Visibility = id == "dash" || id == "welcome" ? Visibility.Collapsed : Visibility.Visible;
+        HomeReturnSlot.Visibility = id == "dash" || id == "welcome" ? Visibility.Collapsed : Visibility.Visible;
         RecolorNav();
 
         if (id == "restore") BuildRestore();
@@ -643,7 +643,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private async Task RunProfile(Profile profile)
     {
         if (_busy) return;
-        // В Free доступен только безопасный профиль; «Оптимальный»/«Максимум» — Pro.
+        // В STANDARD доступен только безопасный профиль; «Оптимальный»/«Максимум» — Pro.
         if (profile != Profile.Safe && !Core.LicenseService.IsPro)
         {
             await ShowInfoDialog(Loc.T("pro.title"), Loc.T("pro.profile"));
@@ -787,7 +787,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     // ---------- Лаборатория ----------
     private void RefreshLab()
     {
-        // Лаборатория — функция Pro. В Free показываем апселл вместо экспериментов и бенч-CTA.
+        // Лаборатория — функция Pro. В STANDARD показываем апселл вместо экспериментов и бенч-CTA.
         bool pro = Core.LicenseService.IsPro;
         if (CardLabUpsell is not null)
         {
