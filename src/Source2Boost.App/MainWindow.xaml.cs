@@ -544,7 +544,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     {
         if (TxtProTier is null) return;
         bool activated = Core.LicenseService.IsActivated;
-        TxtProTier.Text = Loc.T(Core.LicenseService.IsPro ? "pro.tier.pro" : "pro.tier.free");
+        TxtProTier.Text = Loc.T(Core.LicenseService.IsPro ? "pro.tier.pro" : "pro.tier.standard");
         TxtProTrial.Text = activated
             ? Loc.T("pro.active")
             : (Core.LicenseService.TrialActive ? string.Format(Loc.T("pro.trial"), Core.LicenseService.TrialDaysLeft) : "");
@@ -559,7 +559,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private void DebugTierToggle_Click(object sender, RoutedEventArgs e)
     {
 #if DEBUG
-        Core.LicenseService.DebugOverride = DebugTierToggle.IsChecked == true ? Core.Tier.Pro : Core.Tier.Free;
+        Core.LicenseService.DebugOverride = DebugTierToggle.IsChecked == true ? Core.Tier.Pro : Core.Tier.Standard;
         RefreshPro(); BuildTweaks(); RefreshLab(); RefreshBoostMode();
 #endif
     }
@@ -1398,7 +1398,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     /// <summary>Открыть раздел «Настройки» (там активация Pro/промокод).</summary>
     private void GoPro_Click(object sender, RoutedEventArgs e) => ShowPanel("settings");
 
-    /// <summary>Показать/скрыть апселл под списком твиков (в Free, если что-то скрыто за Pro).</summary>
+    /// <summary>Показать/скрыть апселл под списком твиков (в STANDARD, если что-то скрыто за Pro).</summary>
     private void RefreshTweaksUpsell()
     {
         if (CardTweaksUpsell is null) return;
