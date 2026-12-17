@@ -9,6 +9,10 @@
     <AssemblyName>Source2Boost.Core</AssemblyName>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(Edition)' == 'Pro'">
+    <DefineConstants>$(DefineConstants);PRO_BUILD</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="System.Management" Version="8.0.0" />
     <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.0" />
