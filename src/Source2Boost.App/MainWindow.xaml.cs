@@ -262,6 +262,8 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         if (sender is FrameworkElement fe && fe.Tag is string id) ShowPanel(id);
     }
 
+    private void HomeReturn_Click(object sender, RoutedEventArgs e) => ShowPanel("dash");
+
     private string _activePanelId = "dash";
 
     private void ShowPanel(string id)
@@ -291,6 +293,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         }
 
         _activePanelId = id;
+        BtnHomeReturn.Visibility = id == "dash" || id == "welcome" ? Visibility.Collapsed : Visibility.Visible;
         RecolorNav();
 
         if (id == "restore") BuildRestore();
