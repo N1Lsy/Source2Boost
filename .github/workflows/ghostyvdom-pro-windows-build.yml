@@ -1,0 +1,59 @@
+name: GhostyVdom PRO Windows build
+
+on:
+  push:
+    branches:
+      - ghostyvdom/pro
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-pro:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build PRO edition
+        run: dotnet build Source2Boost.sln -c Release -p:Edition=Pro
+
+      - name: Publish GhostyVdom PRO
+        run: dotnet publish src/Source2Boost.App/Source2Boost.App.csproj -c Release -r win-x64 --self-contained true -p:Edition=Pro -o publish-pro
+
+      - name: Verify PRO executable
+        shell: pwsh
+        run: |
+          if (!(Test-Path "publish-pro/GhostyVdomPro.exe")) { throw "PRO executable was not produced." }
+          if (!(Test-Path "publish-pro/PresentMon.exe")) { throw "PresentMon dependency is missing." }
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build PRO installer
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { throw "Inno Setup compiler not found: $iscc" }
+          & $iscc "installer\GhostyVdomPro.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload PRO installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: GhostyVdom-PRO-Setup
+          path: dist/GhostyVdom-PRO-Setup.exe
+          if-no-files-found: error
+
+      - name: Upload PRO portable build
+        uses: actions/upload-artifact@v4
+        with:
+          name: GhostyVdom-PRO-portable
+          path: publish-pro/
+          if-no-files-found: error
