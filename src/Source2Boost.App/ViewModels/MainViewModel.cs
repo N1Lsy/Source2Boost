@@ -78,7 +78,7 @@ public sealed class MainViewModel : ObservableObject
     public bool IsProTier { get => _isProTier; set => SetProperty(ref _isProTier, value); }
 
     private int _lockedCount;
-    /// <summary>Сколько твиков скрыто в Free (доступны в Pro) — для апселл-подписи.</summary>
+    /// <summary>Сколько твиков скрыто в STANDARD (доступны в Pro) — для апселл-подписи.</summary>
     public int LockedCount { get => _lockedCount; set => SetProperty(ref _lockedCount, value); }
 
     /// <summary>
@@ -92,7 +92,7 @@ public sealed class MainViewModel : ObservableObject
 
         Tweaks.Clear();
         LabTweaks.Clear();
-        // Тир Free: в бесплатной версии — только безопасные твики. Агрессивные/оптимальные (не-Safe)
+        // Тир STANDARD: в бесплатной версии — только безопасные твики. Агрессивные/оптимальные (не-Safe)
         // и вся Лаборатория (эксперименты) — Pro. Прячем их и считаем, сколько скрыто, для апселла.
         bool pro = LicenseService.IsPro;
         IsProTier = pro;
