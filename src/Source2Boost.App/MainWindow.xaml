@@ -314,17 +314,22 @@
         <Grid Grid.Row="1">
             <ScrollViewer Padding="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel>
-            <!-- Единственная кнопка возврата: не восстанавливает верхнюю панель вкладок. -->
-            <Button x:Name="BtnHomeReturn" HorizontalAlignment="Left" VerticalAlignment="Center"
-                    Margin="0,0,0,12" Padding="13,8" Visibility="Collapsed" Click="HomeReturn_Click" Background="{DynamicResource Surface}" Foreground="{DynamicResource Text}"
-                    BorderBrush="{DynamicResource Line}" BorderThickness="1" Cursor="Hand">
-                <StackPanel Orientation="Horizontal">
-                    <ui:SymbolIcon Symbol="Home24" FontSize="16" Foreground="{DynamicResource Accent}" Margin="0,0,8,0" />
-                    <TextBlock Text="На главную" FontWeight="SemiBold" VerticalAlignment="Center" />
-                </StackPanel>
-            </Button>
+            <!-- Отдельная строка навигации в потоке прокрутки — не перекрывает контент. -->
+            <Border x:Name="HomeReturnSlot" Visibility="Collapsed" Margin="22,14,22,0"
+                    Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}"
+                    BorderThickness="1" CornerRadius="13" Padding="8">
+                <Button x:Name="BtnHomeReturn" HorizontalAlignment="Left" VerticalAlignment="Center"
+                        Padding="13,8" Click="HomeReturn_Click"
+                        Background="{DynamicResource Surface}" Foreground="{DynamicResource Text}"
+                        BorderBrush="{DynamicResource Line}" BorderThickness="1" Cursor="Hand">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="Home24" FontSize="16" Foreground="{DynamicResource Accent}" Margin="0,0,8,0" />
+                        <TextBlock Text="Вернуться к обзору" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </Border>
 
-                <Grid Margin="22,18,22,24">
+                <Grid Margin="22,12,22,24">
                     <!-- Первый запуск: приветствие + скан по центру -->
                     <StackPanel x:Name="PanelWelcome" Visibility="Collapsed" MaxWidth="560" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <Border Width="96" Height="96" CornerRadius="26" HorizontalAlignment="Center" Margin="0,0,0,22"
