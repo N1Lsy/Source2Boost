@@ -550,7 +550,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             : (Core.LicenseService.TrialActive ? string.Format(Loc.T("pro.trial"), Core.LicenseService.TrialDaysLeft) : "");
         RowPromo.Visibility = activated ? Visibility.Collapsed : Visibility.Visible;
         TxtProPromoHint.Visibility = activated ? Visibility.Collapsed : Visibility.Visible;
-#if DEBUG
+#if DEBUG && !PRO_BUILD
         RowDebugTier.Visibility = Visibility.Visible;
         DebugTierToggle.IsChecked = Core.LicenseService.IsPro;
 #endif
@@ -558,7 +558,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
 
     private void DebugTierToggle_Click(object sender, RoutedEventArgs e)
     {
-#if DEBUG
+#if DEBUG && !PRO_BUILD
         Core.LicenseService.DebugOverride = DebugTierToggle.IsChecked == true ? Core.Tier.Pro : Core.Tier.Standard;
         RefreshPro(); BuildTweaks(); RefreshLab(); RefreshBoostMode();
 #endif
