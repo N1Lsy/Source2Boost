@@ -312,15 +312,12 @@
         </ui:TitleBar>
 
         <Grid Grid.Row="1">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-
-            <!-- Горизонтальные вкладки вместо боковой панели -->
-            <Border Grid.Row="0" Background="{DynamicResource Side}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="16,7">
+            <ScrollViewer Padding="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+            <!-- Встроенная панель навигации главного экрана — единый блок с контентом -->
+            <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="16" Padding="12,9" Margin="18,14,18,8">
                 <DockPanel LastChildFill="True">
-                    <ComboBox x:Name="CmbLang" DockPanel.Dock="Right" SelectedIndex="0" MinWidth="132" Margin="12,0,0,0" Padding="8,5">
+                    <ComboBox x:Name="CmbLang" DockPanel.Dock="Right" SelectedIndex="0" MinWidth="132" Margin="12,0,0,0" Padding="8,5" VerticalAlignment="Center">
                         <ComboBoxItem Content="Русский" />
                         <ComboBoxItem Content="Українська" />
                         <ComboBoxItem Content="English" />
@@ -360,9 +357,7 @@
             </Border>
 
             <!-- ===== Content ===== -->
-            <ScrollViewer Grid.Row="1" Padding="22,16,22,24" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-
-                <Grid>
+                <Grid Margin="22,8,22,24">
                     <!-- Первый запуск: приветствие + скан по центру -->
                     <StackPanel x:Name="PanelWelcome" Visibility="Collapsed" MaxWidth="560" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <Border Width="96" Height="96" CornerRadius="26" HorizontalAlignment="Center" Margin="0,0,0,22"
@@ -1040,6 +1035,7 @@
                         </Border>
                     </StackPanel>
                 </Grid>
+                </StackPanel>
             </ScrollViewer>
 
             <!-- Стартовый оверлей загрузки: окно появляется мгновенно, детект железа идёт в фоне.
