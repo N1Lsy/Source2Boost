@@ -313,51 +313,7 @@
 
         <Grid Grid.Row="1">
             <ScrollViewer Padding="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel>
-            <!-- Встроенная панель навигации главного экрана — единый блок с контентом -->
-            <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="16" Padding="12,9" Margin="18,14,18,8">
-                <DockPanel LastChildFill="True">
-                    <ComboBox x:Name="CmbLang" DockPanel.Dock="Right" SelectedIndex="0" MinWidth="132" Margin="12,0,0,0" Padding="8,5" VerticalAlignment="Center">
-                        <ComboBoxItem Content="Русский" />
-                        <ComboBoxItem Content="Українська" />
-                        <ComboBoxItem Content="English" />
-                    </ComboBox>
-                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button x:Name="NavDash" Style="{StaticResource NavBtn}" Tag="dash" Click="Nav_Click" Margin="0,0,4,0">
-                                <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="Home24" FontSize="16" Margin="0,0,7,0" /><TextBlock x:Name="TxtNavDash" Text="Главная" /></StackPanel>
-                            </Button>
-                            <Button x:Name="NavBoost" Style="{StaticResource NavBtn}" Tag="boost" Click="Nav_Click" Margin="0,0,4,0">
-                                <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="Rocket24" FontSize="16" Margin="0,0,7,0" /><TextBlock x:Name="TxtNavBoost" Text="Оптимизация" /></StackPanel>
-                            </Button>
-                            <Button x:Name="NavTweaks" Style="{StaticResource NavBtn}" Tag="tweaks" Click="Nav_Click" Margin="0,0,4,0">
-                                <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="Options24" FontSize="16" Margin="0,0,7,0" /><TextBlock x:Name="TxtNavTweaks" Text="Твики" /></StackPanel>
-                            </Button>
-                            <Button x:Name="NavMonitor" Style="{StaticResource NavBtn}" Tag="monitor" Click="Nav_Click" Margin="0,0,4,0">
-                                <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="Pulse24" FontSize="16" Margin="0,0,7,0" /><TextBlock x:Name="TxtNavMonitor" Text="Тест и прогноз" /></StackPanel>
-                            </Button>
-                            <Button x:Name="NavLab" Style="{StaticResource NavBtn}" Tag="lab" Click="Nav_Click" Margin="0,0,4,0">
-                                <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="Beaker24" FontSize="16" Margin="0,0,7,0" /><TextBlock x:Name="TxtNavLab" Text="Лаборатория" /></StackPanel>
-                            </Button>
-                            <Button x:Name="NavCs2" Style="{StaticResource NavBtn}" Tag="cs2" Click="Nav_Click" Margin="0,0,4,0">
-                                <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="Games24" FontSize="16" Margin="0,0,7,0" /><TextBlock x:Name="TxtNavCs2" Text="CS2" /></StackPanel>
-                            </Button>
-                            <Button x:Name="NavBios" Style="{StaticResource NavBtn}" Tag="bios" Click="Nav_Click" Margin="0,0,4,0">
-                                <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="DeveloperBoard24" FontSize="16" Margin="0,0,7,0" /><TextBlock x:Name="TxtNavBios" Text="BIOS" /></StackPanel>
-                            </Button>
-                            <Button x:Name="NavRestore" Style="{StaticResource NavBtn}" Tag="restore" Click="Nav_Click" Margin="0,0,4,0">
-                                <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="ArrowUndo24" FontSize="16" Margin="0,0,7,0" /><TextBlock x:Name="TxtNavRestore" Text="Откат" /></StackPanel>
-                            </Button>
-                            <Button x:Name="NavSettings" Style="{StaticResource NavBtn}" Tag="settings" Click="Nav_Click">
-                                <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="Settings24" FontSize="16" Margin="0,0,7,0" /><TextBlock x:Name="TxtNavSettings" Text="Настройки" /></StackPanel>
-                            </Button>
-                        </StackPanel>
-                    </ScrollViewer>
-                </DockPanel>
-            </Border>
-
-            <!-- ===== Content ===== -->
-                <Grid Margin="22,8,22,24">
+                <Grid Margin="22,18,22,24">
                     <!-- Первый запуск: приветствие + скан по центру -->
                     <StackPanel x:Name="PanelWelcome" Visibility="Collapsed" MaxWidth="560" HorizontalAlignment="Center" VerticalAlignment="Center">
                         <Border Width="96" Height="96" CornerRadius="26" HorizontalAlignment="Center" Margin="0,0,0,22"
@@ -388,29 +344,75 @@
 
                     <!-- Dashboard -->
                     <Grid x:Name="PanelDash" MaxWidth="1280" HorizontalAlignment="Stretch">
-                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.02*" /><ColumnDefinition Width="1.28*" /><ColumnDefinition Width="0.96*" /></Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
-                        <TextBlock Grid.Row="0" Grid.ColumnSpan="3" x:Name="TxtTitle" Text="Обзор системы" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource Text}" />
-                        <TextBlock Grid.Row="1" Grid.ColumnSpan="3" x:Name="TxtTagline" Text="Железо просканировано" FontSize="13" Foreground="{DynamicResource Muted}" Margin="0,2,0,16" />
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.02*" />
+                            <ColumnDefinition Width="1.28*" />
+                            <ColumnDefinition Width="0.96*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
 
-                        <!-- Маркетплейсы и бонус за отзыв -->
-                        <Border x:Name="CardMarketplaces" Grid.Row="2" Grid.Column="0" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="16" Padding="16" Margin="0,0,10,12">
+                        <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" x:Name="TxtTitle" Text="Обзор системы" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource Text}" />
+                        <ComboBox x:Name="CmbLang" Grid.Row="0" Grid.Column="2" SelectedIndex="0" MinWidth="132" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="8,5">
+                            <ComboBoxItem Content="Русский" />
+                            <ComboBoxItem Content="Українська" />
+                            <ComboBoxItem Content="English" />
+                        </ComboBox>
+                        <TextBlock Grid.Row="1" Grid.ColumnSpan="3" x:Name="TxtTagline" Text="Железо просканировано" FontSize="13" Foreground="{DynamicResource Muted}" Margin="0,2,0,14" />
+
+                        <!-- Все разделы приложения теперь доступны плитками на главном экране. -->
+                        <Border Grid.Row="2" Grid.ColumnSpan="3" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="16" Padding="10" Margin="0,0,0,14">
+                            <UniformGrid Columns="3" Rows="3">
+                                <Button x:Name="NavDash" Style="{StaticResource NavBtn}" Tag="dash" Click="Nav_Click" Height="76" Margin="4" HorizontalContentAlignment="Center">
+                                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="Home24" FontSize="21" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" /><TextBlock x:Name="TxtNavDash" Text="Обзор" FontWeight="SemiBold" Margin="0,5,0,0" HorizontalAlignment="Center" /><TextBlock Text="Состояние системы" FontSize="10.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" /></StackPanel>
+                                </Button>
+                                <Button x:Name="NavBoost" Style="{StaticResource NavBtn}" Tag="boost" Click="Nav_Click" Height="76" Margin="4" HorizontalContentAlignment="Center">
+                                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="Rocket24" FontSize="21" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" /><TextBlock x:Name="TxtNavBoost" Text="Оптимизация" FontWeight="SemiBold" Margin="0,5,0,0" HorizontalAlignment="Center" /><TextBlock Text="Профили ускорения" FontSize="10.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" /></StackPanel>
+                                </Button>
+                                <Button x:Name="NavTweaks" Style="{StaticResource NavBtn}" Tag="tweaks" Click="Nav_Click" Height="76" Margin="4" HorizontalContentAlignment="Center">
+                                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="Options24" FontSize="21" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" /><TextBlock x:Name="TxtNavTweaks" Text="Твики" FontWeight="SemiBold" Margin="0,5,0,0" HorizontalAlignment="Center" /><TextBlock Text="Ручные настройки" FontSize="10.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" /></StackPanel>
+                                </Button>
+                                <Button x:Name="NavMonitor" Style="{StaticResource NavBtn}" Tag="monitor" Click="Nav_Click" Height="76" Margin="4" HorizontalContentAlignment="Center">
+                                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="Pulse24" FontSize="21" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" /><TextBlock x:Name="TxtNavMonitor" Text="Тест и прогноз" FontWeight="SemiBold" Margin="0,5,0,0" HorizontalAlignment="Center" /><TextBlock Text="FPS и frametime" FontSize="10.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" /></StackPanel>
+                                </Button>
+                                <Button x:Name="NavLab" Style="{StaticResource NavBtn}" Tag="lab" Click="Nav_Click" Height="76" Margin="4" HorizontalContentAlignment="Center">
+                                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="Beaker24" FontSize="21" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" /><TextBlock x:Name="TxtNavLab" Text="Лаборатория" FontWeight="SemiBold" Margin="0,5,0,0" HorizontalAlignment="Center" /><TextBlock Text="Экспериментальные функции" FontSize="10.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" /></StackPanel>
+                                </Button>
+                                <Button x:Name="NavCs2" Style="{StaticResource NavBtn}" Tag="cs2" Click="Nav_Click" Height="76" Margin="4" HorizontalContentAlignment="Center">
+                                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="Games24" FontSize="21" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" /><TextBlock x:Name="TxtNavCs2" Text="CS2" FontWeight="SemiBold" Margin="0,5,0,0" HorizontalAlignment="Center" /><TextBlock Text="Параметры игры" FontSize="10.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" /></StackPanel>
+                                </Button>
+                                <Button x:Name="NavBios" Style="{StaticResource NavBtn}" Tag="bios" Click="Nav_Click" Height="76" Margin="4" HorizontalContentAlignment="Center">
+                                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="DeveloperBoard24" FontSize="21" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" /><TextBlock x:Name="TxtNavBios" Text="BIOS" FontWeight="SemiBold" Margin="0,5,0,0" HorizontalAlignment="Center" /><TextBlock Text="Рекомендации BIOS" FontSize="10.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" /></StackPanel>
+                                </Button>
+                                <Button x:Name="NavRestore" Style="{StaticResource NavBtn}" Tag="restore" Click="Nav_Click" Height="76" Margin="4" HorizontalContentAlignment="Center">
+                                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="ArrowUndo24" FontSize="21" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" /><TextBlock x:Name="TxtNavRestore" Text="Откат" FontWeight="SemiBold" Margin="0,5,0,0" HorizontalAlignment="Center" /><TextBlock Text="Восстановление системы" FontSize="10.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" /></StackPanel>
+                                </Button>
+                                <Button x:Name="NavSettings" Style="{StaticResource NavBtn}" Tag="settings" Click="Nav_Click" Height="76" Margin="4" HorizontalContentAlignment="Center">
+                                    <StackPanel HorizontalAlignment="Center"><ui:SymbolIcon Symbol="Settings24" FontSize="21" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" /><TextBlock x:Name="TxtNavSettings" Text="Настройки" FontWeight="SemiBold" Margin="0,5,0,0" HorizontalAlignment="Center" /><TextBlock Text="Темы и параметры" FontSize="10.5" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" /></StackPanel>
+                                </Button>
+                            </UniformGrid>
+                        </Border>
+
+                        <!-- Левая колонка: площадки и параметры ПК. -->
+                        <Border x:Name="CardMarketplaces" Grid.Row="3" Grid.Column="0" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="16" Padding="16" Margin="0,0,10,12">
                             <StackPanel>
                                 <TextBlock Text="Мои площадки" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource Text}" />
                                 <TextBlock Text="Связаться со мной и посмотреть предложения" FontSize="11.5" Foreground="{DynamicResource Muted}" Margin="0,3,0,12" />
                                 <Grid>
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                                     <Button Grid.Column="0" Click="OpenFunPay_Click" Margin="0,0,6,0" Padding="14,12" BorderThickness="1" BorderBrush="{DynamicResource Line}" Background="{DynamicResource Surface}" Foreground="{DynamicResource Text}" HorizontalContentAlignment="Left">
-                                        <StackPanel>
-                                            <TextBlock Text="FunPay ↗" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text}" />
-                                            <TextBlock Text="Профиль продавца" FontSize="11" Foreground="{DynamicResource Muted}" Margin="0,3,0,0" />
-                                        </StackPanel>
+                                        <StackPanel><TextBlock Text="FunPay ↗" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text}" /><TextBlock Text="Профиль продавца" FontSize="11" Foreground="{DynamicResource Muted}" Margin="0,3,0,0" /></StackPanel>
                                     </Button>
                                     <Button Grid.Column="1" Click="OpenPlayerOk_Click" Margin="6,0,0,0" Padding="14,12" BorderThickness="1" BorderBrush="{DynamicResource Line}" Background="{DynamicResource Surface}" Foreground="{DynamicResource Text}" HorizontalContentAlignment="Left">
-                                        <StackPanel>
-                                            <TextBlock Text="Playerok ↗" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text}" />
-                                            <TextBlock Text="Мои товары" FontSize="11" Foreground="{DynamicResource Muted}" Margin="0,3,0,0" />
-                                        </StackPanel>
+                                        <StackPanel><TextBlock Text="Playerok ↗" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Text}" /><TextBlock Text="Мои товары" FontSize="11" Foreground="{DynamicResource Muted}" Margin="0,3,0,0" /></StackPanel>
                                     </Button>
                                 </Grid>
                                 <Border Background="{DynamicResource AccentSoft}" CornerRadius="8" Padding="10,8" Margin="0,10,0,0">
@@ -419,8 +421,7 @@
                             </StackPanel>
                         </Border>
 
-                        <!-- Расширенная сводка ПК -->
-                        <Border x:Name="CardHardware" Grid.Row="3" Grid.Column="0" Grid.RowSpan="2" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="16" Padding="16" Margin="0,0,10,12">
+                        <Border x:Name="CardHardware" Grid.Row="4" Grid.Column="0" Grid.RowSpan="4" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="16" Padding="16" Margin="0,0,10,12">
                             <StackPanel>
                                 <TextBlock Text="Конфигурация ПК" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource Text}" />
                                 <TextBlock Text="Автоматически собранная информация о системе" FontSize="11.5" Foreground="{DynamicResource Muted}" Margin="0,3,0,12" />
@@ -435,12 +436,9 @@
                             </StackPanel>
                         </Border>
 
-                        <Border x:Name="DiagBorder" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Accent}" BorderThickness="1.5" CornerRadius="12" Padding="16,12" Margin="0,0,0,16">
+                        <Border x:Name="DiagBorder" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Accent}" BorderThickness="1.5" CornerRadius="16" Padding="16,12" Margin="0,0,0,12">
                             <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
                                 <ui:SymbolIcon x:Name="DiagIcon" Grid.Column="0" Symbol="Target24" Foreground="{DynamicResource Accent}" FontSize="22" VerticalAlignment="Top" Margin="0,1,12,0" />
                                 <StackPanel Grid.Column="1">
                                     <TextBlock x:Name="TxtDiagTitle" Text="Диагноз" FontWeight="Bold" FontSize="14.5" Foreground="{DynamicResource Text}" TextWrapping="Wrap" />
@@ -449,77 +447,43 @@
                             </Grid>
                         </Border>
 
-                        <UniformGrid x:Name="DashStats" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Columns="2" Rows="2" Margin="0,0,0,12">
-                            <Border Style="{x:Null}" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,6,0">
-                                <StackPanel>
-                                    <TextBlock x:Name="LblCpu" Text="Процессор" Foreground="{DynamicResource Muted}" FontSize="12" />
-                                    <TextBlock x:Name="ValCpu" Text="—" FontWeight="Bold" FontSize="15.5" Foreground="{DynamicResource Text}" Margin="0,6,0,0" TextWrapping="Wrap" />
-                                    <TextBlock x:Name="NoteCpu" Foreground="{DynamicResource Text2}" FontSize="11.5" Margin="0,3,0,0" TextWrapping="Wrap" />
-                                </StackPanel>
+                        <UniformGrid x:Name="DashStats" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Columns="2" Rows="2" Margin="0,0,0,12">
+                            <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" Padding="14" Margin="0,0,6,6">
+                                <StackPanel><TextBlock x:Name="LblCpu" Text="Процессор" Foreground="{DynamicResource Muted}" FontSize="12" /><TextBlock x:Name="ValCpu" Text="—" FontWeight="Bold" FontSize="15.5" Foreground="{DynamicResource Text}" Margin="0,6,0,0" TextWrapping="Wrap" /><TextBlock x:Name="NoteCpu" Foreground="{DynamicResource Text2}" FontSize="11.5" Margin="0,3,0,0" TextWrapping="Wrap" /></StackPanel>
                             </Border>
-                            <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" Padding="16" Margin="3,0">
-                                <StackPanel>
-                                    <TextBlock x:Name="LblGpu" Text="Видеокарта" Foreground="{DynamicResource Muted}" FontSize="12" />
-                                    <TextBlock x:Name="ValGpu" Text="—" FontWeight="Bold" FontSize="15.5" Foreground="{DynamicResource Text}" Margin="0,6,0,0" TextWrapping="Wrap" />
-                                    <TextBlock x:Name="NoteGpu" Foreground="{DynamicResource Text2}" FontSize="11.5" Margin="0,3,0,0" TextWrapping="Wrap" />
-                                </StackPanel>
+                            <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" Padding="14" Margin="3,0,0,6">
+                                <StackPanel><TextBlock x:Name="LblGpu" Text="Видеокарта" Foreground="{DynamicResource Muted}" FontSize="12" /><TextBlock x:Name="ValGpu" Text="—" FontWeight="Bold" FontSize="15.5" Foreground="{DynamicResource Text}" Margin="0,6,0,0" TextWrapping="Wrap" /><TextBlock x:Name="NoteGpu" Foreground="{DynamicResource Text2}" FontSize="11.5" Margin="0,3,0,0" TextWrapping="Wrap" /></StackPanel>
                             </Border>
-                            <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" Padding="16" Margin="3,0">
-                                <StackPanel>
-                                    <TextBlock x:Name="LblRam" Text="Память" Foreground="{DynamicResource Muted}" FontSize="12" />
-                                    <TextBlock x:Name="ValRam" Text="—" FontWeight="Bold" FontSize="15.5" Foreground="{DynamicResource Text}" Margin="0,6,0,0" TextWrapping="Wrap" />
-                                    <TextBlock x:Name="NoteRam" Foreground="{DynamicResource Text2}" FontSize="11.5" Margin="0,3,0,0" TextWrapping="Wrap" />
-                                </StackPanel>
+                            <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" Padding="14" Margin="0,0,6,0">
+                                <StackPanel><TextBlock x:Name="LblRam" Text="Память" Foreground="{DynamicResource Muted}" FontSize="12" /><TextBlock x:Name="ValRam" Text="—" FontWeight="Bold" FontSize="15.5" Foreground="{DynamicResource Text}" Margin="0,6,0,0" TextWrapping="Wrap" /><TextBlock x:Name="NoteRam" Foreground="{DynamicResource Text2}" FontSize="11.5" Margin="0,3,0,0" TextWrapping="Wrap" /></StackPanel>
                             </Border>
-                            <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" Padding="16" Margin="6,0,0,0">
-                                <StackPanel>
-                                    <TextBlock x:Name="LblMon" Text="Монитор" Foreground="{DynamicResource Muted}" FontSize="12" />
-                                    <TextBlock x:Name="ValMon" Text="—" FontWeight="Bold" FontSize="15.5" Foreground="{DynamicResource Text}" Margin="0,6,0,0" TextWrapping="Wrap" />
-                                    <TextBlock x:Name="NoteMon" Foreground="{DynamicResource Text2}" FontSize="11.5" Margin="0,3,0,0" TextWrapping="Wrap" />
-                                </StackPanel>
+                            <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="12" Padding="14" Margin="3,0,0,0">
+                                <StackPanel><TextBlock x:Name="LblMon" Text="Монитор" Foreground="{DynamicResource Muted}" FontSize="12" /><TextBlock x:Name="ValMon" Text="—" FontWeight="Bold" FontSize="15.5" Foreground="{DynamicResource Text}" Margin="0,6,0,0" TextWrapping="Wrap" /><TextBlock x:Name="NoteMon" Foreground="{DynamicResource Text2}" FontSize="11.5" Margin="0,3,0,0" TextWrapping="Wrap" /></StackPanel>
                             </Border>
                         </UniformGrid>
 
-                        <TextBlock Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" x:Name="TxtFindingsHdr" Text="Что можно улучшить" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource Text}" Margin="0,0,0,8" />
-                        <ItemsControl Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" x:Name="DashFindings" Margin="0,0,0,12"
-                                      ItemsSource="{Binding Findings}" ItemTemplate="{StaticResource AdviceCardTemplate}" />
-
-                        <!-- Игровой фокус (Boost Mode): усыпить фон на время игры -->
-                        <Border x:Name="CardBoostMode" Grid.Row="2" Grid.Column="2" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="16" Padding="16,13" Margin="0,0,0,12">
+                        <Border x:Name="CardBoostMode" Grid.Row="5" Grid.Column="1" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="16" Padding="16,13" Margin="0,0,10,12">
                             <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                    <StackPanel Orientation="Horizontal">
-                                        <ui:SymbolIcon Symbol="TopSpeed24" Foreground="{DynamicResource Accent}" FontSize="18" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                        <TextBlock x:Name="TxtBoostModeTitle" Text="Игровой фокус" FontWeight="Bold" FontSize="14.5" Foreground="{DynamicResource Text}" VerticalAlignment="Center" />
-                                    </StackPanel>
-                                    <TextBlock x:Name="TxtBoostModeDesc" TextWrapping="Wrap" FontSize="12.5" Foreground="{DynamicResource Text2}" Margin="0,4,14,0"
-                                               Text="Замораживает лишний фон (браузер, облачные синхронизации) и чистит память. Discord, музыку и Steam не трогает. Освобождает ядра CPU — выше 1% low, меньше статтера." />
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="TopSpeed24" Foreground="{DynamicResource Accent}" FontSize="18" Margin="0,0,8,0" VerticalAlignment="Center" /><TextBlock x:Name="TxtBoostModeTitle" Text="Игровой фокус" FontWeight="Bold" FontSize="14.5" Foreground="{DynamicResource Text}" VerticalAlignment="Center" /></StackPanel>
+                                    <TextBlock x:Name="TxtBoostModeDesc" TextWrapping="Wrap" FontSize="12.5" Foreground="{DynamicResource Text2}" Margin="0,4,14,0" Text="Замораживает лишний фон (браузер, облачные синхронизации) и чистит память. Discord, музыку и Steam не трогает. Освобождает ядра CPU — выше 1% low, меньше статтера." />
                                     <TextBlock x:Name="TxtBoostModeStatus" FontSize="12" Foreground="{DynamicResource Muted}" Margin="0,6,0,0" Visibility="Collapsed" />
                                 </StackPanel>
                                 <ui:ToggleSwitch x:Name="BoostToggle" Grid.Column="1" VerticalAlignment="Center" Click="BoostToggle_Click" />
                             </Grid>
                         </Border>
 
-                        <StackPanel Grid.Row="3" Grid.Column="2" Orientation="Vertical" Margin="0,0,0,12">
+                        <StackPanel Grid.Row="5" Grid.Column="2" Orientation="Vertical" Margin="0,0,0,12">
                             <Button x:Name="BtnOptimize" Click="Optimize_Click" Cursor="Hand" BorderThickness="0" Padding="20,11" Foreground="White" FontSize="14" FontWeight="SemiBold">
-                                <Button.Template>
-                                    <ControlTemplate TargetType="Button">
-                                        <Border Background="{DynamicResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}">
-                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                        </Border>
-                                    </ControlTemplate>
-                                </Button.Template>
-                                <StackPanel Orientation="Horizontal">
-                                    <ui:SymbolIcon Symbol="Rocket24" FontSize="16" Margin="0,0,8,0" />
-                                    <TextBlock x:Name="TxtOptimize" Text="Оптимизировать" />
-                                </StackPanel>
+                                <Button.Template><ControlTemplate TargetType="Button"><Border Background="{DynamicResource AccentGrad}" CornerRadius="11" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" /></Border></ControlTemplate></Button.Template>
+                                <StackPanel Orientation="Horizontal"><ui:SymbolIcon Symbol="Rocket24" FontSize="16" Margin="0,0,8,0" /><TextBlock x:Name="TxtOptimize" Text="Оптимизировать" /></StackPanel>
                             </Button>
-                            <ui:Button x:Name="BtnScan" Content="Сканировать заново" Click="Scan_Click" Margin="10,0,0,0" Padding="14,10" />
+                            <ui:Button x:Name="BtnScan" Content="Сканировать заново" Click="Scan_Click" Margin="0,9,0,0" Padding="14,10" />
                         </StackPanel>
+
+                        <TextBlock Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" x:Name="TxtFindingsHdr" Text="Что можно улучшить" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource Text}" Margin="0,0,0,8" />
+                        <ItemsControl Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" x:Name="DashFindings" Margin="0,0,0,12" ItemsSource="{Binding Findings}" ItemTemplate="{StaticResource AdviceCardTemplate}" />
                     </Grid>
 
                     <!-- Tweaks -->
@@ -1035,7 +999,6 @@
                         </Border>
                     </StackPanel>
                 </Grid>
-                </StackPanel>
             </ScrollViewer>
 
             <!-- Стартовый оверлей загрузки: окно появляется мгновенно, детект железа идёт в фоне.
