@@ -2,15 +2,15 @@ namespace Source2Boost.Core;
 
 /// <summary>
 /// Compatibility implementation for the source snapshot, which contains Pro UI references
-/// but does not include the original licensing backend. This build remains Free-only.
+/// but does not include the original licensing backend. This build remains STANDARD-only.
 /// No activation, trial, network request, or paid-feature unlock is simulated.
 /// </summary>
-public enum Tier { Free, Pro }
+public enum Tier { Standard, Pro }
 
 public static class LicenseService
 {
 #if DEBUG
-    public static Tier DebugOverride { get; set; } = Tier.Free;
+    public static Tier DebugOverride { get; set; } = Tier.Standard;
 #endif
 
     public static bool IsPro
