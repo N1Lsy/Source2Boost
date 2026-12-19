@@ -72,6 +72,9 @@ jobs:
       - name: Build solution
         run: dotnet build Source2Boost.sln -c Release
 
+      - name: Build license server
+        run: dotnet build license-server/GhostyVdom.LicenseServer.csproj -c Release
+
       - name: Publish GhostyVdom
         run: dotnet publish src/Source2Boost.App/Source2Boost.App.csproj -c Release -r win-x64 --self-contained true -o publish
 
