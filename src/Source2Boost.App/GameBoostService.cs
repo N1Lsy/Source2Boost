@@ -38,7 +38,9 @@ internal static class GameBoostService
         "thunderbird", "epicgameslauncher", "battle.net", "riotclientux",
     };
 
-    private sealed record SuspendedProcess(int Pid, string Name, long StartTimeUtcTicks);\n\n    private static string StateFile => Path.Combine(
+    private sealed record SuspendedProcess(int Pid, string Name, long StartTimeUtcTicks);
+
+    private static string StateFile => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "Source2Boost", "boost-suspended.txt");
 
@@ -57,7 +59,11 @@ internal static class GameBoostService
             {
                 if (p.Id == self) continue;
                 if (!Suspendable.Contains(p.ProcessName)) continue;
-                if (SuspendProcess(p.Id)) { suspended.Add(p.Id); names.Add(p.ProcessName); }
+                if (SuspendProcess(p.Id))
+                {
+                    suspended.Add(new SuspendedProcess(p.Id, p.ProcessName, p.StartTime.ToUniversalTime().Ticks));
+                    names.Add(p.ProcessName);
+                }
             }
             catch { /* процесс мог исчезнуть/нет доступа — пропускаем */ }
             finally { p.Dispose(); }
