@@ -23,6 +23,12 @@
     <Resource Include="icon.ico" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="license-server.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
   <!-- WinForms нужен только для значка в трее (System.Windows.Forms.NotifyIcon). Убираем его
        неявные global usings, иначе они конфликтуют с WPF-типами (Application, MessageBox, Color,
        Brush, Point и т.д.) по всему проекту. WinForms-типы в коде пишем полным именем. -->
