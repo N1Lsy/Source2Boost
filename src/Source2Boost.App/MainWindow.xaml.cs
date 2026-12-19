@@ -70,6 +70,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             // мгновенным. Пока идёт — крутим оверлей загрузки вместо застывшего пустого окна.
             PanelLoading.Visibility = Visibility.Visible;
             await _vm.DetectHardwareAsync();
+            await Core.LicenseService.InitializeAsync(); // проверить сохранённую серверную лицензию офлайн
             InitializeThemeSelection();
             PanelLoading.Visibility = Visibility.Collapsed;
 
@@ -523,13 +524,19 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         RefreshBoostMode();   // ползунок игрового фокуса должен сразу отразить авто-режим
     }
 
-    /// <summary>Активация Pro промокодом.</summary>
-    private void ActivatePromo_Click(object sender, RoutedEventArgs e)
+    /// <summary>Активация Pro постоянным ключом через сервер лицензий.</summary>
+    private async void ActivatePromo_Click(object sender, RoutedEventArgs e)
     {
-        bool ok = Core.LicenseService.TryActivate(TxtPromo.Text);
+        BtnPromo.IsEnabled = false;
         TxtProResult.Visibility = Visibility.Visible;
+        TxtProResult.Foreground = (System.Windows.Media.Brush)FindResource("Text2");
+        TxtProResult.Text = "Проверяем ключ на сервере...";
+        bool ok = await Core.LicenseService.TryActivateAsync(TxtPromo.Text);
         TxtProResult.Foreground = (System.Windows.Media.Brush)FindResource(ok ? "Good" : "Crit");
-        TxtProResult.Text = Loc.T(ok ? "pro.promo.ok" : "pro.promo.bad");
+        TxtProResult.Text = ok
+            ? "Ключ активирован. Pro навсегда привязан к этому компьютеру."
+            : Core.LicenseService.LastActivationError;
+        BtnPromo.IsEnabled = true;
         if (ok)
         {
             TxtPromo.Text = "";
@@ -1288,7 +1295,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         TxtAutoGameTitle.Text = Loc.T("auto.game.title");
         TxtAutoGameDesc.Text = Loc.T("auto.game.desc");
         TxtProTierLabel.Text = Loc.T("pro.tier") + ":";
-        TxtProPromoHint.Text = Loc.T("pro.promo.hint");
+        TxtProPromoHint.Text = "Введи ключ активации, чтобы открыть Pro навсегда.";
         BtnPromo.Content = Loc.T("pro.promo.btn");
         RefreshPro();
         TxtUpdatesTitle.Text = Loc.T("update.title");
