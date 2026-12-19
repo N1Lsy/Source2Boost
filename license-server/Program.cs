@@ -97,7 +97,7 @@ app.MapPost("/admin/licenses/generate", async (GenerateRequest request, HttpCont
         while (true)
         {
             key = CreateKey();
-            var hash = HashKey(key, pepper);
+            var hash = HashKey(NormalizeKey(key), pepper);
             await using var insert = connection.CreateCommand();
             insert.Transaction = (SqliteTransaction)transaction;
             insert.CommandText = """
